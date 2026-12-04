@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 const WA_DEFAULT = "https://wa.me/556596021407?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20de%20tr%C3%B3feus%20e%20medalhas";
 
@@ -12,15 +12,6 @@ type TMData = {
   ctaFinal?: { titulo?: string; descricao?: string; whatsappLink?: string };
   seo?: { titulo?: string; descricao?: string };
 };
-
-const DEPOIMENTOS = [
-  { nome: "BELLE 21 ANOS (ANIVERSÁRIO)", quem: "Izabelle / Nova Lima - MG", texto: "Passando só para agradecer pelo atendimento excelente de vocês da GTX. Com certeza voltarei a comprar sempre que eu precisar. Fiquei muito satisfeita com a atenção e sua disposição para me ajudar em todos os detalhes que eu precisei." },
-  { nome: "ACADEMIA KANTO", quem: "Hudson / Angra dos Reis - RJ", texto: "Achei ótimas! O tamanho bem maior do que eu imaginava. A fita personalizada muito bonita e de boa qualidade. O peso da medalha ficou o ideal para o meu evento. A impressão também é de muita qualidade. Estou muito satisfeito. Confesso que depois que peguei uma na mão me arrependi de não ter encomendado mais. Quem receber uma dessas vai ficar muito feliz." },
-  { nome: "C2 FUNCIONAL", quem: "Cassio / Recife - PE", texto: "Ficaram muito boas, acabamento impecável, material muito bom. Todos gostaram, com certeza em outros projetos pediremos mais." },
-  { nome: "CORRIDA PANTANUS RUNNERS BRASIL", quem: "Junior / Anastácio - MS", texto: "Irmão, chegou por aqui o pacote. Impecável as peças, trabalho perfeito, agradeço a sua atenção, agradeça por mim a equipe. E que possamos trabalhar mais vezes." },
-  { nome: "DESAFIO BJJ KIDS X1", quem: "Roney / Brasília - DF", texto: "Fala campeão, rapaz, sucesso total. Medalha destruiu. O shopping pegou uma para colocar no quadro de lembrança do evento. Foi a primeira edição que eu fiz no shopping e já me deram uma outra data para fazermos no segundo semestre o evento do desafio X1. Top, topzeira mesmo, vamos fazer sempre contigo as medalhas, a gente vai sempre trabalhar junto. E estou indicando para outras equipes e modalidades, para gente que não conhece, né. Vocês são do Mato Grosso, a gente de Brasília. Geralmente a gente confia no eixo Rio/São Paulo, Goiânia, que é aqui perto, mas vocês mandaram muito bem, estamos muito satisfeitos com o trabalho de vocês." },
-  { nome: "CORRIDA DO NORTÃO", quem: "Sinop – MT", texto: "Material de excelente qualidade, com beleza ímpar e acabamento impecável. Custo-benefício excelente." },
-];
 
 const MEDALHAS_PORTFOLIO = [
   { src: "/img/assets/portfolio/inter-academy.jpg", alt: "Medalha Inter Academy" },
@@ -87,32 +78,88 @@ function PortfolioCarousel({ items, prevId, nextId }: { items: { src: string; al
   );
 }
 
+const GOOGLE_REVIEWS_TM = [
+  { text: "Ótima a qualidade do Material e a forma de entrega. Tudo muito bem separado com cuidado... Muito cuidadosos com os detalhes... Estão de parabéns!", name: "Eduardo", initial: "E", bg: "#1E88E5" },
+  { text: "Tive uma experiência agradável, sem preocupação, tudo foi bem combinado e a entrega foi realizada na data prevista. Os matérias das camisas são ótimos.", name: "Ana", initial: "A", bg: "#43A047" },
+  { text: "Excelente atendimento. Pontualidade. Profissionalismo.", name: "Athamir", initial: "A", bg: "#E53935" },
+  { text: "Trabalho excelente, uniforme da equipe ficou perfeito. Tecido de alta qualidade e sublimação impecável.", name: "Carlos", initial: "C", bg: "#FB8C00" },
+  { text: "Fiz o pedido de camisetas para o evento da empresa. Resultado surpreendente, entrega no prazo e atendimento nota 10.", name: "Patricia", initial: "P", bg: "#8E24AA" },
+  { text: "Uniforme de ciclismo de primeiro nível. Acabamento perfeito e tecido muito confortável. Já é o segundo pedido!", name: "Marcos", initial: "M", bg: "#00897B" },
+  { text: "Encomendei medalhas e troféus para o campeonato. Qualidade excelente e acabamento impecável.", name: "Fernanda", initial: "F", bg: "#D81B60" },
+  { text: "Atendimento rápido e eficiente. As camisas de pesca ficaram incríveis. Proteção UV real e cores vibrantes.", name: "Roberto", initial: "R", bg: "#1565C0" },
+];
+
+const GoogleGTM = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20">
+    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 001 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+  </svg>
+);
+
+const VerifiedBadgeTM = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" style={{ marginLeft: 4, flexShrink: 0 }}>
+    <circle cx="8" cy="8" r="8" fill="#34A853"/>
+    <path d="M6.5 11.5l-3-3 1.4-1.4L6.5 8.7l4.6-4.6 1.4 1.4z" fill="#fff"/>
+  </svg>
+);
+
 function DepoimentosCarousel() {
-  const [current, setCurrent] = useState(0);
-  const prev = () => setCurrent(p => (p - 1 + DEPOIMENTOS.length) % DEPOIMENTOS.length);
-  const next = () => setCurrent(p => (p + 1) % DEPOIMENTOS.length);
-  const d = DEPOIMENTOS[current];
+  const [idx, setIdx] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const maxIdx = GOOGLE_REVIEWS_TM.length - 3;
+
+  const resetTimer = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setIdx(prev => (prev >= maxIdx ? 0 : prev + 1));
+    }, 5000);
+  }, [maxIdx]);
+
+  useEffect(() => {
+    resetTimer();
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, [resetTimer]);
+
+  const prev = () => { setIdx(i => (i <= 0 ? maxIdx : i - 1)); resetTimer(); };
+  const next = () => { setIdx(i => (i >= maxIdx ? 0 : i + 1)); resetTimer(); };
 
   return (
-    <div className="tm-prova__carousel">
-      <div className="tm-prova__swiper">
-        <article className="tm-prova__card">
-          <span className="tm-prova__quote-mark">&ldquo;</span>
-          <p className="tm-prova__text">{d.texto}</p>
-          <div className="tm-prova__author">
-            <strong className="tm-prova__name">{d.nome}</strong>
-            <span className="tm-prova__who">{d.quem}</span>
-          </div>
-        </article>
+    <div className="gr-carousel" style={{ maxWidth: 1100, margin: '0 auto', padding: '0 20px' }}
+      onMouseEnter={() => { if (timerRef.current) clearInterval(timerRef.current); }}
+      onMouseLeave={resetTimer}>
+      <button className="gr-arrow gr-arrow--left" onClick={prev} aria-label="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div className="gr-track-wrap">
+        <div className="gr-track" style={{ transform: `translateX(-${idx * (100 / 3)}%)` }}>
+          {GOOGLE_REVIEWS_TM.map((r, i) => (
+            <div className="gr-card" key={i}>
+              <div className="gr-card__inner">
+                <div className="gr-card__header">
+                  <div className="gr-card__avatar" style={{ background: r.bg }}>{r.initial}</div>
+                  <div className="gr-card__info">
+                    <div className="gr-card__name">{r.name}</div>
+                    <div className="gr-card__time">3 meses atrás</div>
+                  </div>
+                  <div className="gr-card__glogo"><GoogleGTM /></div>
+                </div>
+                <div className="gr-card__stars">
+                  {Array(5).fill(null).map((_, si) => (
+                    <svg key={si} viewBox="0 0 16 16" width="16" height="16"><path d="M8 1l2 4h5l-4 3 1.5 5L8 11l-4.5 2.5L5 8.5 1 5.5h5z" fill="#F59E0B"/></svg>
+                  ))}
+                  <VerifiedBadgeTM />
+                </div>
+                <p className="gr-card__text">{r.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="tm-prova__nav">
-        <button className="tm-prova__prev" onClick={prev} aria-label="Anterior">
-          <svg aria-hidden="true" viewBox="0 0 1000 1000"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z" /></svg>
-        </button>
-        <button className="tm-prova__next" onClick={next} aria-label="Próximo">
-          <svg aria-hidden="true" viewBox="0 0 1000 1000"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z" /></svg>
-        </button>
-      </div>
+      <button className="gr-arrow gr-arrow--right" onClick={next} aria-label="Próximo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
   );
 }
@@ -495,6 +542,7 @@ export function TrofeusMedalhasPage({ data = {} }: { data?: Record<string, unkno
                 <li className="tm-garantia__item">Entrega rápida e segura para todo o Brasil.</li>
                 <li className="tm-garantia__item">Atendimento próximo e personalizado.</li>
               </ul>
+              <a href={WA} className="tm-garantia__cta" target="_blank" rel="noopener">ENTRE EM CONTATO AGORA</a>
             </div>
           </div>
         </section>
