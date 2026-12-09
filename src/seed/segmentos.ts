@@ -1031,7 +1031,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     isExtended: true,
     minPcs: 20,
     hero: {
-      imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/magnific_five-diverse-young-adults_2892242397.png',
+      imagemUrl: '/img/assets/camisetas-page/hero-camisetas.png',
       tag: 'A partir de 20 peças',
       titulo: 'Camisetas personalizadas <br>para eventos e grupos<br> com <span>sua marca</span>',
       descricao: 'Camisetas personalizadas para eventos, grupos e times com sublimação total. Identidade visual única, tecido de qualidade e design exclusivo. Entregue no Brasil todo.',
@@ -1053,7 +1053,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     processo: {
       tag: 'Da arte ao evento',
       titulo: 'Criamos a camiseta do seu evento ou time, <span>do design à entrega</span>',
-      imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/freepik__background__53331.png',
+      imagemUrl: '/img/assets/camisetas-page/process-camisetas.png',
       etapas: [
         { icone: 'file', label: 'Solicite o orçamento', desc: 'Nos chame no WhatsApp com o logo, cores e quantidade de peças do seu evento ou grupo.' },
         { icone: 'pen', label: 'Desenvolvimento do layout', desc: 'Nossa equipe cria o design com a identidade visual do seu evento, grupo ou time.' },
@@ -1071,7 +1071,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     destaques: {
       titulo: 'A camiseta ideal pro seu <span>evento, grupo ou time</span> está aqui!',
       descricao: 'Quando você investe em uma camiseta de qualidade, quem ganha é o grupo inteiro, com identidade visual forte, conforto real e a sua marca presente em todo lugar.',
-      imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/flamengo-gtx.png',
+      imagemUrl: '/img/assets/camisetas-page/benefits-camisetas.png',
       itens: [
         { titulo: 'Identidade visual do grupo', desc: 'Todos vestindo a mesma peça: logo, cores e estilo que representam seu evento ou time.' },
         { titulo: 'Sublimação 100% digital', desc: 'Reprodução perfeita da arte. Sem limite de cores, com qualidade que não desbota.' },
@@ -1115,7 +1115,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     },
     ctaFinal: { titulo: 'Vista seu evento,<br>grupo ou time do jeito certo.<br><span>Só na GTX Sports.</span>' },
     tecnologia: {
-      imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/freepik__background__53330-scaled.png',
+      imagemUrl: '/img/assets/camisetas-page/tech-camisetas.png',
       tag: 'Tecnologia + identidade',
       titulo: 'A camisa que <span>trabalha com você</span>',
       descricao: 'Nossas camisas personalizadas são desenvolvidas com tecido esportivo tecnológico de alta performance: o mesmo material usado por atletas profissionais, agora com a sua identidade visual.',
@@ -1135,7 +1135,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
           tabLabel: 'Fitness & Academias',
           tabIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 9.5v5"/><path d="M17.5 9.5v5"/></svg>',
           panelTitle: 'Uniformes para academias e fitness',
-          imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/academias.png',
+          imagemUrl: '/img/assets/camisetas-page/tab-academias.png',
           features: [
             { titulo: 'Uniforme para personal trainers', descricao: 'Equipes com identidade visual única e tecido de alta performance.' },
             { titulo: 'Camisas com a marca da academia', descricao: 'Branding presente em cada treino dos seus alunos.' },
@@ -1149,7 +1149,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
           tabLabel: 'Corrida & Eventos',
           tabIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M4 22l5-7 4 3-3 4"/><path d="M9 15l-3-4 4-4 5 4 3-2"/></svg>',
           panelTitle: 'Uniformes para corridas, grupos e eventos esportivos',
-          imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/grupo-canopus.png',
+          imagemUrl: '/img/assets/camisetas-page/tab-grupo-canopus.png',
           features: [
             { titulo: 'Camisetas para corridas e maratonas', descricao: 'Identidade visual marcante para grupos de corrida e equipes amadoras.' },
             { titulo: 'Eventos esportivos personalizados', descricao: 'Camisas exclusivas para a sua corrida, tour ou desafio coletivo.' },
@@ -1163,7 +1163,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
           tabLabel: 'Saúde & Bem-Estar',
           tabIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
           panelTitle: 'Uniformes para clínicas, consultórios e bem-estar',
-          imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/saude.png',
+          imagemUrl: '/img/assets/camisetas-page/tab-saude.png',
           features: [
             { titulo: 'Uniformes para clínicas e consultórios', descricao: 'Identidade profissional para médicos, enfermeiros e equipe de apoio.' },
             { titulo: 'Camisas com logo da clínica', descricao: 'Marca aplicada com fidelidade e durabilidade resistente a lavagens frequentes.' },
@@ -1177,7 +1177,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
           tabLabel: 'Escolas & Faculdades',
           tabIcon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
           panelTitle: 'Uniformes para escolas, atléticas e turmas',
-          imagemUrl: 'https://gtxsports.com.br/wp-content/uploads/2026/04/escolas.png',
+          imagemUrl: '/img/assets/camisetas-page/tab-escolas.png',
           features: [
             { titulo: 'Uniformes escolares personalizados', descricao: 'Brasão e cores institucionais aplicados com qualidade duradoura.' },
             { titulo: 'Camisetas para atléticas universitárias', descricao: 'Time pronto para campeonatos, festas e eventos internos.' },
@@ -1194,12 +1194,14 @@ const SEGMENT_DATA: SegmentSeed[] = [
 export async function seedSegmentos(payload: Payload): Promise<void> {
   const existing = await payload.find({
     collection: 'segmentos',
-    limit: 1,
+    limit: 100,
   });
 
   if (existing.totalDocs > 0) {
-    payload.logger.info(`⏭  Segmentos collection already has ${existing.totalDocs} doc(s) — skipping seed.`);
-    return;
+    payload.logger.info(`♻️  Clearing ${existing.totalDocs} existing segment(s) for re-seed...`);
+    for (const doc of existing.docs) {
+      await payload.delete({ collection: 'segmentos', id: doc.id });
+    }
   }
 
   payload.logger.info('🌱 Seeding Segmentos collection with 7 segments...');
