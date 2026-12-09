@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
 
 const WA_DEFAULT = "https://wa.me/556596021407?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20de%20tr%C3%B3feus%20e%20medalhas";
 
@@ -8,10 +11,20 @@ type TMData = {
   hero?: { titulo?: string; descricao?: string; ctaTexto?: string; whatsappLink?: string };
   depoimentos?: { titulo?: string; itens?: Array<{ nome: string; quem?: string; texto: string }> };
   features?: { titulo?: string; itens?: Array<{ titulo: string; descricao?: string }> };
-  garantia?: { titulo?: string; descricao?: string };
+  garantia?: { pretitulo?: string; titulo?: string; descricao?: string; itens?: Array<{ texto?: string }> };
   ctaFinal?: { titulo?: string; descricao?: string; whatsappLink?: string };
   seo?: { titulo?: string; descricao?: string };
 };
+
+const GARANTIA_ITENS_DEFAULT = [
+  "Produtos testados para máxima durabilidade.",
+  "Materiais inovadores e acabamento impecável.",
+  "Produzimos com tecnologia de ponta.",
+  "Criamos o design e ajustamos juntos.",
+  "Compromisso com qualidade e inovação.",
+  "Entrega rápida e segura para todo o Brasil.",
+  "Atendimento próximo e personalizado.",
+];
 
 const DEPOIMENTOS = [
   { nome: "BELLE 21 ANOS (ANIVERSÁRIO)", quem: "Izabelle / Nova Lima - MG", texto: "Passando só para agradecer pelo atendimento excelente de vocês da GTX. Com certeza voltarei a comprar sempre que eu precisar. Fiquei muito satisfeita com a atenção e sua disposição para me ajudar em todos os detalhes que eu precisei." },
@@ -51,35 +64,37 @@ const TROFEUS_PORTFOLIO = [
 const LOGOS = Array.from({ length: 18 }, (_, i) => i + 1);
 
 function PortfolioCarousel({ items, prevId, nextId }: { items: { src: string; alt: string }[]; prevId: string; nextId: string }) {
-  const [current, setCurrent] = useState(0);
-  const goTo = (n: number) => setCurrent((n + items.length) % items.length);
-  const prevIdx = (current - 1 + items.length) % items.length;
-  const nextIdx = (current + 1) % items.length;
-  const slides = [
-    { ...items[prevIdx], cls: "is-adjacent", key: prevIdx },
-    { ...items[current], cls: "is-active", key: current },
-    { ...items[nextIdx], cls: "is-adjacent", key: nextIdx },
-  ];
-
   return (
     <div className="tm-port8__row">
-      <button id={prevId} className="tm-port8__arrow" onClick={() => goTo(current - 1)} aria-label="Anterior">
-        <svg aria-hidden="true" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" style={{ width: 24, height: 24 }}>
+      <button id={prevId} className="tm-port8__arrow" aria-label="Anterior">
+        <svg aria-hidden="true" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
           <path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z" />
         </svg>
       </button>
       <div className="tm-port8__carousel-wrap">
-        <div className="tm-port8__slides-row">
-          {slides.map((s, i) => (
-            <div key={`${s.key}-${i}`} className={`tm-port8__slide ${s.cls}`}>
+        <Swiper
+          className="tm-port8__swiper"
+          modules={[Navigation]}
+          slidesPerView={3}
+          centeredSlides
+          loop
+          spaceBetween={20}
+          navigation={{ prevEl: `#${prevId}`, nextEl: `#${nextId}` }}
+          breakpoints={{
+            0: { slidesPerView: 2, spaceBetween: 16 },
+            961: { slidesPerView: 3, spaceBetween: 20 },
+          }}
+        >
+          {items.map((it) => (
+            <SwiperSlide key={it.src}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.src} alt={s.alt} className="tm-port8__img" loading="lazy" />
-            </div>
+              <img src={it.src} alt={it.alt} className="tm-port8__img" loading="lazy" />
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
-      <button id={nextId} className="tm-port8__arrow" onClick={() => goTo(current + 1)} aria-label="Próximo">
-        <svg aria-hidden="true" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" style={{ width: 24, height: 24 }}>
+      <button id={nextId} className="tm-port8__arrow" aria-label="Próximo">
+        <svg aria-hidden="true" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
           <path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z" />
         </svg>
       </button>
@@ -88,28 +103,38 @@ function PortfolioCarousel({ items, prevId, nextId }: { items: { src: string; al
 }
 
 function DepoimentosCarousel() {
-  const [current, setCurrent] = useState(0);
-  const prev = () => setCurrent(p => (p - 1 + DEPOIMENTOS.length) % DEPOIMENTOS.length);
-  const next = () => setCurrent(p => (p + 1) % DEPOIMENTOS.length);
-  const d = DEPOIMENTOS[current];
-
   return (
-    <div className="tm-prova__carousel">
-      <div className="tm-prova__swiper">
-        <article className="tm-prova__card">
-          <span className="tm-prova__quote-mark">&ldquo;</span>
-          <p className="tm-prova__text">{d.texto}</p>
-          <div className="tm-prova__author">
-            <strong className="tm-prova__name">{d.nome}</strong>
-            <span className="tm-prova__who">{d.quem}</span>
-          </div>
-        </article>
-      </div>
+    <div className="wrap tm-prova__carousel">
+      <Swiper
+        className="tm-prova__swiper"
+        modules={[Navigation]}
+        spaceBetween={24}
+        slidesPerView={1}
+        navigation={{ prevEl: ".tm-prova__prev", nextEl: ".tm-prova__next" }}
+        breakpoints={{
+          0: { slidesPerView: 1, spaceBetween: 16 },
+          600: { slidesPerView: 2, spaceBetween: 20 },
+          961: { slidesPerView: 3, spaceBetween: 24 },
+        }}
+      >
+        {DEPOIMENTOS.map((d) => (
+          <SwiperSlide key={d.nome}>
+            <article className="tm-prova__card">
+              <span className="tm-prova__quote-mark" aria-hidden="true">&ldquo;</span>
+              <p className="tm-prova__text">{d.texto}</p>
+              <div className="tm-prova__author">
+                <strong className="tm-prova__name">{d.nome}</strong>
+                <span className="tm-prova__who">{d.quem}</span>
+              </div>
+            </article>
+          </SwiperSlide>
+        ))}
+      </Swiper>
       <div className="tm-prova__nav">
-        <button className="tm-prova__prev" onClick={prev} aria-label="Anterior">
+        <button className="tm-prova__prev" aria-label="Anterior">
           <svg aria-hidden="true" viewBox="0 0 1000 1000"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z" /></svg>
         </button>
-        <button className="tm-prova__next" onClick={next} aria-label="Próximo">
+        <button className="tm-prova__next" aria-label="Próximo">
           <svg aria-hidden="true" viewBox="0 0 1000 1000"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z" /></svg>
         </button>
       </div>
@@ -381,42 +406,6 @@ export function TrofeusMedalhasPage({ data = {} }: { data?: Record<string, unkno
       {/* Blue dark section */}
       <div className="bg-azul-escuro-image">
 
-        {/* 5. COMO TRABALHAMOS */}
-        <section className="section tm-como-trabalhamos">
-          <div className="wrap">
-            <h2 className="tm-como-trabalhamos__title">Como Trabalhamos:</h2>
-            <div className="tm-como-trabalhamos__grid">
-              <div className="tm-como-trabalhamos__top">
-                {[
-                  { src: "/img/assets/como-trabalhamos-1.jpg", alt: "Medalhas em metal cortadas a laser", text: <><strong>Medalhas em metal,</strong> cortadas a laser para formatos precisos e diferenciados.</> },
-                  { src: "/img/assets/como-trabalhamos-2.jpg", alt: "Impressão digital UV de alta resolução", text: <><strong>Impressão digital UV de alta resolução,</strong> garantindo cores vivas e detalhes nítidos.</> },
-                ].map((card, i) => (
-                  <div key={i} className="tm-como-trabalhamos__card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card.src} alt={card.alt} className="tm-como-trabalhamos__img" loading="lazy" />
-                    <div className="tm-como-trabalhamos__overlay"><p>{card.text}</p></div>
-                  </div>
-                ))}
-              </div>
-              <div className="tm-como-trabalhamos__bottom">
-                {[
-                  { src: "/img/assets/como-trabalhamos-3.jpg", alt: "Efeitos avançados de acabamento", text: <><strong>Efeitos avançados como relevo simulado,</strong> profundidade visual e acabamentos exclusivos (brilho, fosco, verniz).</> },
-                  { src: "/img/assets/como-trabalhamos-4.jpg", alt: "Design totalmente personalizado", text: <>Design <strong>totalmente personalizado</strong> sem custos adicionais por cortes complexos ou detalhes minuciosos.</> },
-                ].map((card, i) => (
-                  <div key={i} className="tm-como-trabalhamos__card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card.src} alt={card.alt} className="tm-como-trabalhamos__img" loading="lazy" />
-                    <div className="tm-como-trabalhamos__overlay"><p>{card.text}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="tm-como-trabalhamos__cta">
-              <a href={WA} target="_blank" rel="noopener" className="tm-como-trabalhamos__btn">ENTRE EM CONTATO AGORA</a>
-            </div>
-          </div>
-        </section>
-
         {/* 6. DIFERENCIAIS */}
         <section className="section tm-dif6">
           <div className="wrap">
@@ -483,17 +472,16 @@ export function TrofeusMedalhasPage({ data = {} }: { data?: Record<string, unkno
               <img src="/img/assets/garantia.webp" alt="Escudo GTX Sports — Garantia e Qualidade" className="tm-garantia__shield-img" loading="lazy" />
             </div>
             <div className="tm-garantia__card anim-right">
-              <p className="tm-garantia__pretitle">GARANTIA E QUALIDADE</p>
+              <p className="tm-garantia__pretitle">{d.garantia?.pretitulo ?? "GARANTIA E QUALIDADE"}</p>
               <h2 className="tm-garantia__title">{d.garantia?.titulo ?? "GTX SPORTS"}</h2>
               <p className="tm-garantia__intro" dangerouslySetInnerHTML={{ __html: d.garantia?.descricao ?? 'Na GTX Sports, <strong>qualidade não é um diferencial — é um compromisso.</strong>' }} />
               <ul className="tm-garantia__list">
-                <li className="tm-garantia__item">Produtos testados para máxima durabilidade.</li>
-                <li className="tm-garantia__item">Materiais inovadores e acabamento impecável.</li>
-                <li className="tm-garantia__item">Produzimos com tecnologia de ponta.</li>
-                <li className="tm-garantia__item">Criamos o design e ajustamos juntos.</li>
-                <li className="tm-garantia__item">Compromisso com qualidade e inovação.</li>
-                <li className="tm-garantia__item">Entrega rápida e segura para todo o Brasil.</li>
-                <li className="tm-garantia__item">Atendimento próximo e personalizado.</li>
+                {(d.garantia?.itens?.length
+                  ? d.garantia.itens.map((it) => it.texto ?? "").filter(Boolean)
+                  : GARANTIA_ITENS_DEFAULT
+                ).map((texto, i) => (
+                  <li key={i} className="tm-garantia__item">{texto}</li>
+                ))}
               </ul>
             </div>
           </div>
