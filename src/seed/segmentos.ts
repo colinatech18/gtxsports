@@ -435,7 +435,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     hero: {
       imagemUrl: '/img/assets/futebol-segmento.webp',
       tag: 'A partir de 10 peças',
-      titulo: 'Uniformes de futebol <br>do jeito que você <span>sempre quis</span>',
+      titulo: 'Uniformes de futebol do jeito que <span>você sempre quis</span>',
       descricao: 'Camisa, shorts e meião com sublimação total. Cores firmes, tecido que aguenta o jogo inteiro e design 100% do seu time. Entregue no Brasil todo.',
       ctaTexto: 'Orçamento no WhatsApp',
       simuladorTexto: 'Simule seu uniforme',
@@ -505,7 +505,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
       descricao: 'Acesse o simulador 3D da GTX Sports. Escolha cores, coloque o escudo e veja como vai ficar, sem sair de casa.',
     },
     faq: {
-      titulo: 'Tudo sobre o kit que veste seu time',
+      titulo: 'Tudo o que você precisa saber',
       descricao: 'Camisa, shorts e meião: o que técnicos e dirigentes precisam saber antes do fardamento.',
       perguntas: [
         { pergunta: 'Qual é o pedido mínimo para fardamento de futebol?', resposta: 'O pedido mínimo é de <strong>10 kits</strong> (camisa + shorts + meião). Ideal para escolinhas, times amadores e equipes de pelada.' },

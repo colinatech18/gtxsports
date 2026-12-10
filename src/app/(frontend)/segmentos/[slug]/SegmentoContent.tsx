@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { SegmentData } from './segmentosData';
 import { CLIENT_LOGOS } from './segmentosData';
+import { GoogleReviewsSlider } from '@/components/GoogleReviewsSlider';
 
 /* ── SVG icon maps (matching the WordPress PHP exactly) ── */
 
@@ -42,7 +43,7 @@ const WA_ICON = (
 );
 
 export default function SegmentoContent({ data }: { data: SegmentData }) {
-  const [faqOpen, setFaqOpen] = useState(0);
+  const [faqOpen, setFaqOpen] = useState<number[]>([0]);
   const [activeTab, setActiveTab] = useState('');
   const [galIndex, setGalIndex] = useState(0);
 
@@ -472,9 +473,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
             <h2 className="sh-title sh-title-w">Empresas que já confiam na GTX</h2>
             <p className="sh-desc sh-desc-w">Mais de uma década de experiência. Centenas de equipes uniformizadas com qualidade e identidade.</p>
           </div>
-          <div className="test-grid">
-            {/* TrustIndex widget placeholder */}
-          </div>
+          <GoogleReviewsSlider />
           <div style={{ textAlign: 'center', marginTop: '32px' }}>
             <a href={waUrl} className="btn-green" target="_blank" rel="noopener noreferrer">Faça seu orçamento</a>
             <p style={{ fontSize: '12px', color: 'rgba(255,255,255,.6)', marginTop: '10px' }}>Orçamento grátis · pedidos a partir de {data.minPcs} peças</p>
@@ -518,8 +517,8 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
               {data.faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className={`faq-item${faqOpen === idx ? ' open' : ''}`}
-                  onClick={() => setFaqOpen(faqOpen === idx ? -1 : idx)}
+                  className={`faq-item${faqOpen.includes(idx) ? ' open' : ''}`}
+                  onClick={() => setFaqOpen((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]))}
                 >
                   <div className="faq-q">
                     {faq.q}

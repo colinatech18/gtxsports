@@ -413,8 +413,9 @@ footer{background:#0a0e14;color:#fff;padding:64px 0 0}
    ══════════════════════════════════════ */
 .ben-sec{background:#fff;padding:56px 0 0}
 .ben-header{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:48px}
-.ben-sec-h2{font-family:var(--ff-d);font-size:clamp(24px,3vw,38px);font-weight:500;letter-spacing:-.5px;line-height:1.2;color:var(--black)}
-.ben-sec-h2 span{color:var(--blue)}
+.ben-sec{line-height:normal}
+.ben-header h2{font-family:var(--ff-d);font-size:clamp(24px,3vw,36px);font-weight:500;line-height:1.2;color:var(--black)}
+.ben-header h2 span{color:var(--blue)}
 .ben-sec-desc{font-size:14px;color:var(--gray);line-height:1.8}
 .ben-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:25px}
 .ben-list-item{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
@@ -443,7 +444,7 @@ footer{background:#0a0e14;color:#fff;padding:64px 0 0}
 .ben-sec--pesca-esportiva .ben-image{justify-content:center;align-items:flex-end;background:transparent;border-radius:0;overflow:visible}
 .ben-sec--pesca-esportiva .ben-image img{width:auto;height:auto;max-height:620px;max-width:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,0) 90%);mask-image:linear-gradient(to bottom,#000 45%,rgba(0,0,0,0) 90%)}
 @media(max-width:980px){
-  .ben-sec .ben-grid{grid-template-columns:1fr;gap:28px;align-items:start}
+  .ben-sec .ben-grid{grid-template-columns:1fr;gap:32px;align-items:start}
   .ben-image{display:none}
   .ben-sec{padding:56px 0 56px}
 }
@@ -1000,6 +1001,7 @@ footer{background:#0a0e14;color:#fff;padding:64px 0 0}
   .ben-img{aspect-ratio:16/9}
   .ben-cards{grid-template-columns:1fr}
   .ben-content{min-width:none}
+  .ben-header{grid-template-columns:1fr;gap:24px}
   .seg-track{gap:12px}
   .seg-item{flex:0 0 180px}
   .seg-name{font-size:12px}
