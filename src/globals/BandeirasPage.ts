@@ -117,6 +117,62 @@ export const BandeirasPage: GlobalConfig = {
       ],
     },
     {
+      name: "provaVisual",
+      label: "Prova visual (Instagram)",
+      type: "group",
+      fields: [
+        {
+          name: "tag",
+          label: "Tag",
+          type: "text",
+          defaultValue: "Prova visual",
+        },
+        {
+          name: "titulo",
+          label: "Título (aceita <span>)",
+          type: "text",
+          defaultValue: "Veja como nossas peças <span>chamam atenção</span>",
+        },
+        {
+          name: "itens",
+          label: "Vídeos",
+          type: "array",
+          labels: { singular: "Vídeo", plural: "Vídeos" },
+          admin: {
+            description:
+              "Miniatura + link do reel no Instagram. Se a lista ficar vazia, o site mostra os 8 vídeos padrão.",
+          },
+          fields: [
+            {
+              name: "imagem",
+              label: "Miniatura",
+              type: "upload",
+              relationTo: "media",
+              required: true,
+            },
+            {
+              name: "link",
+              label: "Link do vídeo (Instagram)",
+              type: "text",
+              required: true,
+            },
+          ],
+        },
+        {
+          name: "botaoTexto",
+          label: "Texto do botão",
+          type: "text",
+          defaultValue: "Ver mais no Instagram",
+        },
+        {
+          name: "botaoLink",
+          label: "Link do botão",
+          type: "text",
+          defaultValue: "https://www.instagram.com/gtxsports/",
+        },
+      ],
+    },
+    {
       name: "depoimentos",
       label: "Depoimentos",
       type: "group",
