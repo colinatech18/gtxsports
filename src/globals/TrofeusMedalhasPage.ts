@@ -15,20 +15,20 @@ export const TrofeusMedalhasPage: GlobalConfig = {
           label: "Título (aceita <span>)",
           type: "text",
           defaultValue:
-            "Medalhas e troféus <span>personalizados</span>",
+            "Medalhas e troféus personalizados para premiações memoráveis",
         },
         {
           name: "descricao",
-          label: "Descrição",
+          label: "Descrição (aceita <strong>)",
           type: "textarea",
           defaultValue:
-            "Produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
+            "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. <strong>Transforme conquistas em lembranças eternas!</strong>",
         },
         {
           name: "ctaTexto",
           label: "Texto do botão WhatsApp",
           type: "text",
-          defaultValue: "Orçamento no WhatsApp",
+          defaultValue: "SOLICITE UM ORÇAMENTO AGORA",
         },
         {
           name: "whatsappLink",
@@ -166,15 +166,39 @@ export const TrofeusMedalhasPage: GlobalConfig = {
       type: "group",
       fields: [
         {
+          name: "pretitulo",
+          label: "Pré-título",
+          type: "text",
+          defaultValue: "GARANTIA E QUALIDADE",
+        },
+        {
           name: "titulo",
           label: "Título",
           type: "text",
-          defaultValue: "Garantia de qualidade",
+          defaultValue: "GTX SPORTS",
         },
         {
           name: "descricao",
-          label: "Descrição",
+          label: "Descrição (aceita <strong>)",
           type: "textarea",
+          defaultValue:
+            "Na GTX Sports, <strong>qualidade não é um diferencial — é um compromisso.</strong>",
+        },
+        {
+          name: "itens",
+          label: "Itens (bullets)",
+          type: "array",
+          labels: { singular: "Item", plural: "Itens" },
+          defaultValue: [
+            { texto: "Produtos testados para máxima durabilidade." },
+            { texto: "Materiais inovadores e acabamento impecável." },
+            { texto: "Produzimos com tecnologia de ponta." },
+            { texto: "Criamos o design e ajustamos juntos." },
+            { texto: "Compromisso com qualidade e inovação." },
+            { texto: "Entrega rápida e segura para todo o Brasil." },
+            { texto: "Atendimento próximo e personalizado." },
+          ],
+          fields: [{ name: "texto", label: "Texto", type: "text", required: true }],
         },
       ],
     },
@@ -207,9 +231,10 @@ export const TrofeusMedalhasPage: GlobalConfig = {
       fields: [
         {
           name: "titulo",
-          label: "Título",
+          label: "Título (aceita <br />)",
           type: "text",
-          defaultValue: "Solicite seu orçamento agora",
+          defaultValue:
+            "Quando você escolhe GTX&nbsp;Sports,<br />escolhe excelência em cada detalhe!",
         },
         { name: "descricao", label: "Descrição", type: "textarea" },
         {
