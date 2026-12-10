@@ -24,15 +24,16 @@ export const EmpresaPage: GlobalConfig = {
         },
         {
           name: "titulo",
-          label: "Título",
+          label: "Título (aceita <span> e <br />)",
           type: "text",
-          defaultValue: "Conheça a GTX Sports",
+          defaultValue: "Mais de 15 anos vestindo <br /><span>a identidade do esporte</span>",
         },
         {
           name: "descricao",
           label: "Descrição",
           type: "textarea",
-          defaultValue: "Mais de 15 anos vestindo equipes, empresas e eventos em todo o Brasil.",
+          defaultValue:
+            "De uma pequena confecção a uma das maiores fabricantes de uniformes esportivos do Centro-Oeste. Conheça a história, a missão e os valores que movem a GTX Sports.",
         },
       ],
     },

@@ -1,5 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
 
 /* ── WhatsApp CTA link (all buttons) ── */
 const WA_LINK =
@@ -86,6 +89,17 @@ const beneficios = [
       </>
     ),
   },
+];
+
+const instagramReelsDefault = [
+  "https://www.instagram.com/reel/DaBbx2RBiWn/",
+  "https://www.instagram.com/reel/DaAn5MJomJW/",
+  "https://www.instagram.com/reel/DZ51nhtxQGk/",
+  "https://www.instagram.com/reel/DZp5ThZo8jN/",
+  "https://www.instagram.com/reel/DZXyx8oIKK1/",
+  "https://www.instagram.com/reel/DZP57lPoE-Q/",
+  "https://www.instagram.com/reel/DZNrXdhJah2/",
+  "https://www.instagram.com/reel/DZINEyNozUD/",
 ];
 
 const produtos = [
@@ -378,8 +392,27 @@ export default function BandeirasContent({ data }: { data: Record<string, unknow
   const cms = data as Record<string, Record<string, unknown> | undefined>;
   const waLink = (cms.hero?.whatsappLink as string) ?? WA_LINK;
 
+  const pv = cms.provaVisual as
+    | {
+        tag?: string;
+        titulo?: string;
+        botaoTexto?: string;
+        botaoLink?: string;
+        itens?: Array<{ link?: string; imagem?: { url?: string } | number | null }>;
+      }
+    | undefined;
+  const cmsReels = (pv?.itens ?? []).flatMap((it) => {
+    const src = typeof it.imagem === "object" && it.imagem ? it.imagem.url : undefined;
+    return src && it.link ? [{ href: it.link, src }] : [];
+  });
+  const instagramReels = cmsReels.length
+    ? cmsReels
+    : instagramReelsDefault.map((href, i) => ({ href, src: `${IMG}/instagram/reel-${i + 1}.webp` }));
+
   const [heroIdx, setHeroIdx] = useState(0);
-  const [faqOpen, setFaqOpen] = useState(0);
+  const [faqOpen, setFaqOpen] = useState<number[]>([0]);
+  const toggleFaq = (idx: number) =>
+    setFaqOpen((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]));
 
   /* Hero auto-rotate every 5 seconds */
   useEffect(() => {
@@ -615,18 +648,44 @@ export default function BandeirasContent({ data }: { data: Record<string, unknow
             </h2>
           </div>
 
-          <div className="cv-prod__grid">
-            {produtos.map((p, i) => (
-              <article key={i} className={`cv-prod__card anim${i ? ` anim-delay-${i}` : ""}`}>
-                <div className="cv-prod__img">
-                  <img src={p.img} alt={p.nome} loading="lazy" />
-                </div>
-                <div className="cv-prod__body">
-                  <h3>{p.nome}</h3>
-                  <p>{p.desc}</p>
-                </div>
-              </article>
+          <Swiper
+            className="cv-prod-swiper"
+            modules={[Navigation]}
+            slidesPerView={3}
+            spaceBetween={24}
+            navigation={{ prevEl: "#cvProdPrev", nextEl: "#cvProdNext" }}
+            breakpoints={{
+              0: { slidesPerView: 1.2, spaceBetween: 14 },
+              560: { slidesPerView: 2, spaceBetween: 18 },
+              768: { slidesPerView: 3, spaceBetween: 24 },
+            }}
+          >
+            {produtos.map((p) => (
+              <SwiperSlide key={p.nome}>
+                <article className="cv-prod__card">
+                  <div className="cv-prod__img">
+                    <img src={p.img} alt={p.nome} loading="lazy" />
+                  </div>
+                  <div className="cv-prod__body">
+                    <h3>{p.nome}</h3>
+                    <p>{p.desc}</p>
+                  </div>
+                </article>
+              </SwiperSlide>
             ))}
+          </Swiper>
+
+          <div className="cv-prod__nav">
+            <button type="button" className="cv-prod__arrow" id="cvProdPrev" aria-label="Produto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" className="cv-prod__arrow" id="cvProdNext" aria-label="Próximo produto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
@@ -776,24 +835,41 @@ export default function BandeirasContent({ data }: { data: Record<string, unknow
       <section className="cv-gal">
         <div className="wrap">
           <div className="cv-head anim">
-            <div className="sh-tag">Prova visual</div>
-            <h2 className="cv-h2">
-              Veja como nossas peças <span>chamam atenção</span>
-            </h2>
+            <div className="sh-tag">{pv?.tag ?? "Prova visual"}</div>
+            <h2
+              className="cv-h2"
+              dangerouslySetInnerHTML={{
+                __html: pv?.titulo ?? "Veja como nossas peças <span>chamam atenção</span>",
+              }}
+            />
           </div>
 
-          <p style={{ textAlign: "center", padding: "48px 0 16px", color: "var(--gray)" }}>
-            Siga @gtxsports no Instagram
-          </p>
+          <div className="cv-ig__grid">
+            {instagramReels.map(({ href, src }, i) => (
+              <a
+                key={`${href}-${i}`}
+                href={href}
+                className="cv-ig__item"
+                target="_blank"
+                rel="noopener nofollow"
+                aria-label={`Ver vídeo ${i + 1} no Instagram da GTX Sports`}
+              >
+                <img src={src} alt="" loading="lazy" />
+                <svg className="cv-ig__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+                </svg>
+              </a>
+            ))}
+          </div>
 
           <div style={{ textAlign: "center", marginTop: 24 }}>
             <a
-              href="https://www.instagram.com/gtxsports/"
+              href={pv?.botaoLink ?? "https://www.instagram.com/gtxsports/"}
               className="btn-blue"
               target="_blank"
               rel="noopener"
             >
-              Ver mais no Instagram
+              {pv?.botaoTexto ?? "Ver mais no Instagram"}
             </a>
           </div>
         </div>
@@ -904,13 +980,11 @@ export default function BandeirasContent({ data }: { data: Record<string, unknow
               {faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className={`faq-item${faqOpen === idx ? " open" : ""}`}
+                  className={`faq-item${faqOpen.includes(idx) ? " open" : ""}`}
                 >
                   <div
                     className="faq-q"
-                    onClick={() =>
-                      setFaqOpen(faqOpen === idx ? -1 : idx)
-                    }
+                    onClick={() => toggleFaq(idx)}
                   >
                     <span className="faq-num">
                       {String(idx + 1).padStart(2, "0")}

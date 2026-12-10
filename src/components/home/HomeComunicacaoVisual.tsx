@@ -14,7 +14,7 @@ export function HomeComunicacaoVisual({ data: _data }: Props) {
   const imagem = "/img/assets/comunicacao-visual/backdrops.jpeg";
   const pre = "Comunicação Visual em Tecido";
   const titulo = "Banners, bandeiras e backdrops que transformam qualquer espaço";
-  const sub = "Mais leve, mais vibrante e mais versátil que a lona.";
+  const sub = "Mais leve, mais vibrante e mais versátil que a lona!";
   const texto = "Impressão digital de alta resolução em tecido esportivo: cores vivas, fácil transporte e acabamento impecável para eventos, feiras, shows e comunicação corporativa.";
   const waLink = `${WA_MEDALHAS}?text=${encodeURIComponent("Olá, vim pelo site e quero um orçamento de comunicação visual em tecido")}`;
 

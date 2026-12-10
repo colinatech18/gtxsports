@@ -15,19 +15,20 @@ export const TrofeusV2Page: GlobalConfig = {
           name: "tag",
           label: "Tag (badge)",
           type: "text",
-          defaultValue: "Troféus Personalizados",
+          defaultValue: "Design exclusivo · GTX Sports",
         },
         {
           name: "titulo",
-          label: "Título (aceita <span>)",
+          label: "Título (aceita <span class=\"blue\">)",
           type: "text",
-          defaultValue: "Troféus que contam a <span>história do seu evento</span>",
+          defaultValue: 'Troféus personalizados <span class="blue">para grandes conquistas.</span>',
         },
         {
           name: "descricao",
-          label: "Descrição",
+          label: "Descrição (aceita <strong>)",
           type: "textarea",
-          defaultValue: "Design exclusivo, corte a laser e impressão UV. Do campeonato à homenagem, dê à premiação a identidade do seu evento.",
+          defaultValue:
+            "Do campeonato à homenagem da empresa, dê à premiação a identidade do seu evento. Troféus personalizados com <strong>design exclusivo, corte a laser e impressão UV.</strong>",
         },
         {
           name: "imagemDesktop",

@@ -57,7 +57,7 @@ export default async function PoliticaPage() {
               <h2 style={{ fontFamily: "var(--ff-d)", fontSize: 20, fontWeight: 600, color: "var(--black)", margin: "24px 0 12px" }}>Compromisso do Usuário</h2>
               <p>O usuário se compromete a fazer uso adequado dos conteúdos e da informação que a GTX Sports oferece no site e com caráter enunciativo, mas não limitativo:</p>
               <ul style={{ paddingLeft: 20, marginBottom: 16 }}>
-                <li style={{ marginBottom: 8 }}>A) Não se envolver em atividades que sejam ilegais ou contrárias à boa fé e à ordem pública;</li>
+                <li style={{ marginBottom: 8 }}>A) Não se envolver em atividades que sejam ilegais ou contrárias à boa-fé e à ordem pública;</li>
                 <li style={{ marginBottom: 8 }}>B) Não difundir propaganda ou conteúdo de natureza racista, xenofóbica, jogos de azar, qualquer tipo de pornografia ilegal, de apologia ao terrorismo ou contra os direitos humanos;</li>
                 <li style={{ marginBottom: 8 }}>C) Não causar danos aos sistemas físicos (hardwares) e lógicos (softwares) da GTX Sports, de seus fornecedores ou terceiros, para introduzir ou disseminar vírus informáticos ou quaisquer outros sistemas de hardware ou software que sejam capazes de causar danos anteriormente mencionados.</li>
               </ul>
@@ -65,7 +65,7 @@ export default async function PoliticaPage() {
               <h2 style={{ fontFamily: "var(--ff-d)", fontSize: 20, fontWeight: 600, color: "var(--black)", margin: "24px 0 12px" }}>Mais informações</h2>
               <p>Esperamos que esteja esclarecido e, como mencionado anteriormente, se houver algo que você não tem certeza se precisa ou não, geralmente é mais seguro deixar os cookies ativados, caso interaja com um dos recursos que usamos em nosso site.</p>
 
-              <p style={{ marginTop: 24, fontSize: 13, color: "var(--gray2, #999)" }}>Esta política é efetiva a partir de <strong>14 Abril 2026 18:58</strong>.</p>
+              <p style={{ marginTop: 24, fontSize: 13, color: "var(--gray2, #999)" }}>Esta política é efetiva a partir de <strong>14 de abril de 2026, às 18:58</strong>.</p>
             </div>
           )}
         </div>

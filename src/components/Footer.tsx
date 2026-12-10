@@ -33,8 +33,8 @@ export function Footer() {
                 className="footer-logo"
                 src="/logo-white.svg"
                 alt="GTX Sports"
-                width={140}
-                height={36}
+                width={126}
+                height={70}
               />
               <p className="footer-txt">
                 Fabricante de uniformes esportivos personalizados há mais de 15 anos.
