@@ -1,5 +1,8 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
 
 /* ── Constants ── */
 const WA =
@@ -143,13 +146,6 @@ const callouts = {
   br: "Personalização total sem custo adicional",
 };
 
-const comoTrabalhamos = [
-  { img: "como-trabalhamos-1.webp", alt: "Moeda personalizada em metal cortada a laser", strong: "Moedas em metal,", resto: " cortadas a laser em qualquer contorno e espessura." },
-  { img: "como-trabalhamos-2.webp", alt: "Impressão digital UV de alta resolução na moeda", strong: "Impressão digital UV de alta resolução,", resto: " com cores fiéis à sua marca." },
-  { img: "como-trabalhamos-3.webp", alt: "Acabamentos avançados em moeda personalizada", strong: "Acabamentos avançados,", resto: " como relevo simulado, brilho, fosco ou verniz." },
-  { img: "como-trabalhamos-4.webp", alt: "Moeda com design totalmente personalizado", strong: "Design totalmente personalizado,", resto: " sem custo extra por detalhes complexos." },
-];
-
 const difGtx = [
   "Impressão UV direta no metal",
   "Corte a laser de alta precisão",
@@ -246,9 +242,6 @@ export default function MoedasContent({ data }: { data: Record<string, unknown> 
   const colabNext = () => setColabIdx((p) => (p + 1) % colabItems.length);
 
   /* ── Depoimentos carousel ── */
-  const [depIdx, setDepIdx] = useState(0);
-  const depPrev = () => setDepIdx((p) => (p - 1 + depoimentos.length) % depoimentos.length);
-  const depNext = () => setDepIdx((p) => (p + 1) % depoimentos.length);
 
   /* ── Video lightbox ── */
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -561,56 +554,6 @@ export default function MoedasContent({ data }: { data: Record<string, unknown> 
       <div className="bg-azul-escuro-image">
 
         {/* ══════════════════════════════════════════════════════
-            5. COMO TRABALHAMOS
-            ══════════════════════════════════════════════════════ */}
-        <section className="section tm-como-trabalhamos">
-          <div className="wrap">
-            <h2 className="tm-como-trabalhamos__title">Como Trabalhamos:</h2>
-
-            <div className="tm-como-trabalhamos__grid">
-              <div className="tm-como-trabalhamos__top">
-                {comoTrabalhamos.slice(0, 2).map((c, i) => (
-                  <div className="tm-como-trabalhamos__card" key={i}>
-                    <img
-                      src={`${DIR}/${c.img}`}
-                      alt={c.alt}
-                      className="tm-como-trabalhamos__img"
-                      loading="lazy"
-                    />
-                    <div className="tm-como-trabalhamos__overlay">
-                      <p><strong>{c.strong}</strong>{c.resto}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="tm-como-trabalhamos__bottom">
-                {comoTrabalhamos.slice(2, 4).map((c, i) => (
-                  <div className="tm-como-trabalhamos__card" key={i}>
-                    <img
-                      src={`${DIR}/${c.img}`}
-                      alt={c.alt}
-                      className="tm-como-trabalhamos__img"
-                      loading="lazy"
-                    />
-                    <div className="tm-como-trabalhamos__overlay">
-                      <p><strong>{c.strong}</strong>{c.resto}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="tm-como-trabalhamos__cta">
-              <a href={heroWa} target="_blank" rel="noopener" className="tm-como-trabalhamos__btn">
-                ENTRE EM CONTATO AGORA
-              </a>
-            </div>
-          </div>
-        </section>
-
-
-        {/* ══════════════════════════════════════════════════════
             1.9 MOEDAS PARA COLABORADORES
             ══════════════════════════════════════════════════════ */}
         <section className="section tm-video-gal">
@@ -721,28 +664,37 @@ export default function MoedasContent({ data }: { data: Record<string, unknown> 
 
           {/* Depoimentos carousel */}
           <div className="wrap tm-prova__carousel">
-            <div className="tm-prova__swiper-wrap">
-              {depoimentos.map((d, i) => (
-                <article
-                  key={i}
-                  className="tm-prova__card"
-                  style={{ display: i === depIdx ? "block" : "none" }}
-                >
-                  <span className="tm-prova__quote-mark" aria-hidden="true">&ldquo;</span>
-                  <p className="tm-prova__text">{d.texto}</p>
-                  <div className="tm-prova__author">
-                    <strong className="tm-prova__name">{d.nome}</strong>
-                    <span className="tm-prova__who">{d.quem}</span>
-                  </div>
-                </article>
+            <Swiper
+              className="tm-prova__swiper"
+              modules={[Navigation]}
+              spaceBetween={24}
+              slidesPerView={1}
+              navigation={{ prevEl: ".tm-prova__prev", nextEl: ".tm-prova__next" }}
+              breakpoints={{
+                0: { slidesPerView: 1, spaceBetween: 16 },
+                600: { slidesPerView: 2, spaceBetween: 20 },
+                961: { slidesPerView: 3, spaceBetween: 24 },
+              }}
+            >
+              {depoimentos.map((d) => (
+                <SwiperSlide key={d.nome}>
+                  <article className="tm-prova__card">
+                    <span className="tm-prova__quote-mark" aria-hidden="true">&ldquo;</span>
+                    <p className="tm-prova__text">{d.texto}</p>
+                    <div className="tm-prova__author">
+                      <strong className="tm-prova__name">{d.nome}</strong>
+                      <span className="tm-prova__who">{d.quem}</span>
+                    </div>
+                  </article>
+                </SwiperSlide>
               ))}
-            </div>
+            </Swiper>
 
             <div className="tm-prova__nav">
-              <button className="tm-prova__prev" aria-label="Anterior" onClick={depPrev}>
+              <button className="tm-prova__prev" aria-label="Anterior">
                 <ChevronLeft />
               </button>
-              <button className="tm-prova__next" aria-label="Próximo" onClick={depNext}>
+              <button className="tm-prova__next" aria-label="Próximo">
                 <ChevronRight />
               </button>
             </div>
