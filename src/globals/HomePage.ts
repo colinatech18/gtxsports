@@ -165,13 +165,13 @@ export const HomePage: GlobalConfig = {
           name: "titulo",
           label: "Título",
           type: "text",
-          defaultValue: "O que dizem sobre a GTX Sports",
+          defaultValue: "Empresas que já confiam na GTX",
         },
         {
           name: "descricao",
           label: "Descrição",
           type: "textarea",
-          defaultValue: "Confiança de quem já vestiu a qualidade GTX Sports",
+          defaultValue: "Mais de uma década de experiência. Centenas de equipes uniformizadas com qualidade e identidade.",
         },
         {
           name: "itens",
@@ -215,11 +215,33 @@ export const HomePage: GlobalConfig = {
     // ── PORTFOLIO ────────────────────────────────
     {
       name: "portfolio",
-      label: "Portfolio",
+      label: "Portfolio (Instagram)",
       type: "group",
       fields: [
-        { name: "titulo", label: "Título", type: "text" },
-        { name: "descricao", label: "Descrição", type: "text" },
+        { name: "tag", label: "Tag", type: "text", defaultValue: "Portfólio" },
+        { name: "titulo", label: "Título", type: "text", defaultValue: "Últimos trabalhos" },
+        {
+          name: "descricao",
+          label: "Descrição",
+          type: "text",
+          defaultValue: "Veja os criativos e uniformes mais recentes produzidos pela GTX Sports.",
+        },
+        {
+          name: "itens",
+          label: "Vídeos",
+          type: "array",
+          labels: { singular: "Vídeo", plural: "Vídeos" },
+          admin: {
+            description:
+              "Miniatura + link do reel no Instagram. Se a lista ficar vazia, o site mostra os 8 vídeos padrão.",
+          },
+          fields: [
+            { name: "imagem", label: "Miniatura", type: "upload", relationTo: "media", required: true },
+            { name: "link", label: "Link do vídeo (Instagram)", type: "text", required: true },
+          ],
+        },
+        { name: "botaoTexto", label: "Texto do botão", type: "text", defaultValue: "Ver mais no Instagram" },
+        { name: "botaoLink", label: "Link do botão", type: "text", defaultValue: "https://www.instagram.com/gtxsports/" },
         {
           name: "imagens",
           label: "Imagens",
