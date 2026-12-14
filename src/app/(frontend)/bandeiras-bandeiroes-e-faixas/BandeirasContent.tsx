@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
+import { waWithMessage } from "@/lib/whatsapp";
 
 /* ── WhatsApp CTA link (all buttons) ── */
 const WA_LINK =
@@ -390,7 +391,10 @@ const faqs = [
 
 export default function BandeirasContent({ data }: { data: Record<string, unknown> }) {
   const cms = data as Record<string, Record<string, unknown> | undefined>;
-  const waLink = (cms.hero?.whatsappLink as string) ?? WA_LINK;
+  const waLink = waWithMessage(
+    (cms.hero?.whatsappLink as string) ?? WA_LINK,
+    "Olá! Quero um orçamento de bandeiras, banners ou faixas em tecido.",
+  );
 
   const pv = cms.provaVisual as
     | {

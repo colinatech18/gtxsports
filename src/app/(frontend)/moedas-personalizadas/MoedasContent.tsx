@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
+import { waWithMessage } from "@/lib/whatsapp";
 
 /* ── Constants ── */
 const WA =
@@ -209,8 +210,9 @@ function ChevronRight() {
 
 export default function MoedasContent({ data }: { data: Record<string, unknown> }) {
   const cms = data as Record<string, Record<string, unknown> | undefined>;
-  const heroWa = (cms.hero?.whatsappLink as string) ?? WA;
-  const ctaWa = (cms.ctaFinal?.whatsappLink as string) ?? WA;
+  const MSG = "Olá! Quero um orçamento de moedas personalizadas.";
+  const heroWa = waWithMessage((cms.hero?.whatsappLink as string) ?? WA, MSG);
+  const ctaWa = waWithMessage((cms.ctaFinal?.whatsappLink as string) ?? WA, MSG);
 
   /* ── Hero coin crossfade ── */
   const [activeCoin, setActiveCoin] = useState(0);

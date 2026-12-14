@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
+import { waWithMessage } from "@/lib/whatsapp";
 
 const WA_DEFAULT = "https://wa.me/556596021407?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20de%20tr%C3%B3feus%20e%20medalhas";
 
@@ -212,7 +213,10 @@ function VideoFacade() {
 
 export function TrofeusMedalhasPage({ data = {} }: { data?: Record<string, unknown> }) {
   const d = data as TMData;
-  const WA = d.hero?.whatsappLink ?? WA_DEFAULT;
+  const WA = waWithMessage(
+    d.hero?.whatsappLink ?? WA_DEFAULT,
+    "Olá! Quero um orçamento de medalhas e troféus personalizados.",
+  );
 
   return (
     <main className="page-trofeus-medalhas">

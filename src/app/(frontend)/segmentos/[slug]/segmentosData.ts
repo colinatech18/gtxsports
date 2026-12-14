@@ -1,6 +1,8 @@
 export type SegmentData = {
   slug: string;
   waText: string;
+  /** Mensagem completa do WhatsApp. Se definida, substitui a montada a partir de waText. */
+  waMessage?: string;
   heroImage: string;
   heroVideo?: string;
   heroTag: string;
@@ -70,6 +72,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'pesca-esportiva': {
     slug: 'pesca-esportiva',
     waText: 'Camisas de Pesca',
+    waMessage: 'Olá! Quero um orçamento de camisas de pesca esportiva.',
     heroImage: '/img/assets/pescaria/hero-pescaria-1.jpeg',
     heroTag: 'Proteção UV 50+',
     heroTitle: 'Camisa de pesca personalizada com <br><span>máxima proteção</span>',
@@ -225,6 +228,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'ciclismo': {
     slug: 'ciclismo',
     waText: 'Uniformes de Ciclismo',
+    waMessage: 'Olá! Quero um orçamento de uniformes de ciclismo (jersey e bretelle).',
     heroImage: '/img/assets/ciclismo-segmento.webp',
     heroVideo: '/img/assets/ciclismo/magnific_cinematic-shot-of-two-cyc_ubTg1NiQLD.mp4',
     heroTag: 'Uniforme de ciclismo',
@@ -377,6 +381,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'futebol': {
     slug: 'futebol',
     waText: 'Camisetas de Futebol',
+    waMessage: 'Olá! Quero um orçamento de uniformes de futebol (camisa, short e meião).',
     heroImage: '/img/assets/futebol-segmento.webp',
     heroTag: 'A partir de 10 peças',
     heroTitle: 'Uniformes de futebol do jeito que <span>você sempre quis</span>',
@@ -610,6 +615,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'fitness-e-running': {
     slug: 'fitness-e-running',
     waText: 'Camisetas de Fitness e Running',
+    waMessage: 'Olá! Quero um orçamento de uniformes de fitness e running.',
     heroImage: '/img/assets/fitness-segmento.webp',
     heroTag: 'A partir de 20 peças',
     heroTitle: 'Roupas fitness personalizadas que <br>acompanham sua <span>performance</span>',
@@ -764,6 +770,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'corporativo': {
     slug: 'corporativo',
     waText: 'Uniformes Corporativos',
+    waMessage: 'Olá! Quero um orçamento de uniformes corporativos para a minha empresa.',
     heroImage: '/img/assets/bg-corporativo.png',
     heroTag: 'A partir de 20 peças',
     heroTitle: 'Uniformes para empresas de <span>alta durabilidade</span>',
@@ -923,6 +930,7 @@ export const SEGMENTS: Record<string, SegmentData> = {
   'camisetas': {
     slug: 'camisetas',
     waText: 'Camisetas Personalizadas',
+    waMessage: 'Olá! Quero um orçamento de camisetas personalizadas.',
     heroImage: 'https://gtxsports.com.br/wp-content/uploads/2026/04/magnific_five-diverse-young-adults_2892242397.png',
     heroTag: 'A partir de 20 peças',
     heroTitle: 'Camisetas personalizadas <br>para eventos e grupos<br> com <span>sua marca</span>',
