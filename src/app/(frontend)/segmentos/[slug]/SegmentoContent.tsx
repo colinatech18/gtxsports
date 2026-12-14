@@ -47,9 +47,11 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
   const [activeTab, setActiveTab] = useState('');
   const [galIndex, setGalIndex] = useState(0);
 
-  const waMessage = data.waText
-    ? `Olá, vim pelo site e gostaria de um orçamento de ${data.waText}`
-    : 'Olá, vim pelo site e gostaria de um orçamento';
+  const waMessage =
+    data.waMessage ??
+    (data.waText
+      ? `Olá, vim pelo site e gostaria de um orçamento de ${data.waText}`
+      : 'Olá, vim pelo site e gostaria de um orçamento');
   const waUrl = `https://wa.me/556596021407?text=${encodeURIComponent(waMessage)}`;
 
   const tabKeys = data.segmentsTabs ? Object.keys(data.segmentsTabs) : [];
