@@ -1,4 +1,5 @@
 import { WA_ORCAMENTO } from "@/data/contato";
+import { MobileCardsSwiper } from "./MobileCardsSwiper";
 
 interface Props { data: Record<string, unknown> }
 
@@ -12,7 +13,7 @@ const DEFAULT_STATS = [
   { num: "+15", label: "Anos de tradição têxtil e experiência no mercado" },
   { num: "100%", label: "Impressão digital sem limite de cores" },
   { num: "UV 50+", label: "Proteção integrada ao tecido esportivo" },
-  { num: "20", label: "Peças mínimas por modelo" },
+  { num: "20", label: "Produzimos a partir de 20 peças por modelo" },
 ];
 
 export function HomeStats({ data }: Props) {
@@ -34,6 +35,14 @@ export function HomeStats({ data }: Props) {
               </div>
             ))}
           </div>
+          <MobileCardsSwiper className="stats-grid-mobile">
+            {itens.map((s, i) => (
+              <div className="stat-item" key={i}>
+                <div className="stat-num">{s.num}</div>
+                <div className="stat-lbl">{s.label}</div>
+              </div>
+            ))}
+          </MobileCardsSwiper>
           <div className="stats-bottom">
             <div className="stats-bottom-text">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

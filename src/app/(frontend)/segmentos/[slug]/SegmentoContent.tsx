@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import type { SegmentData } from './segmentosData';
 import { CLIENT_LOGOS } from './segmentosData';
+import { GoogleReviewsSlider } from '@/components/GoogleReviewsSlider';
 
 /* ── SVG icon maps (matching the WordPress PHP exactly) ── */
 
@@ -69,16 +70,18 @@ const VerifiedBadge = () => (
 );
 
 export default function SegmentoContent({ data }: { data: SegmentData }) {
-  const [faqOpen, setFaqOpen] = useState(0);
+  const [faqOpen, setFaqOpen] = useState<number[]>([0]);
   const [activeTab, setActiveTab] = useState('');
   const [galIndex, setGalIndex] = useState(0);
   const [revIdx, setRevIdx] = useState(0);
   const revTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const revMaxIdx = GOOGLE_REVIEWS.length - 3;
 
-  const waMessage = data.waText
-    ? `Olá, vim pelo site e gostaria de um orçamento de ${data.waText}`
-    : 'Olá, vim pelo site e gostaria de um orçamento';
+  const waMessage =
+    data.waMessage ??
+    (data.waText
+      ? `Olá, vim pelo site e gostaria de um orçamento de ${data.waText}`
+      : 'Olá, vim pelo site e gostaria de um orçamento');
   const waUrl = `https://wa.me/556596021407?text=${encodeURIComponent(waMessage)}`;
 
   const tabKeys = useMemo(
@@ -538,39 +541,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
             <h2 className="sh-title sh-title-w">O que dizem sobre a GTX Sports</h2>
             <p className="sh-desc sh-desc-w">Confiança de quem já vestiu a qualidade GTX Sports.</p>
           </div>
-          <div className="gr-carousel" onMouseEnter={() => { if (revTimer.current) clearInterval(revTimer.current); }} onMouseLeave={resetRevTimer}>
-            <button className="gr-arrow gr-arrow--left" onClick={revPrev} aria-label="Anterior">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <div className="gr-track-wrap">
-              <div className="gr-track" style={{ transform: `translateX(-${revIdx * (100 / 3)}%)` }}>
-                {GOOGLE_REVIEWS.map((r, i) => (
-                  <div className="gr-card" key={i}>
-                    <div className="gr-card__inner">
-                      <div className="gr-card__header">
-                        <div className="gr-card__avatar" style={{ background: r.bg }}>{r.initial}</div>
-                        <div className="gr-card__info">
-                          <div className="gr-card__name">{r.name}</div>
-                          <div className="gr-card__time">3 meses atrás</div>
-                        </div>
-                        <div className="gr-card__glogo"><GoogleG /></div>
-                      </div>
-                      <div className="gr-card__stars">
-                        {Array(5).fill(null).map((_, si) => (
-                          <svg key={si} viewBox="0 0 16 16" width="16" height="16"><path d="M8 1l2 4h5l-4 3 1.5 5L8 11l-4.5 2.5L5 8.5 1 5.5h5z" fill="#F59E0B"/></svg>
-                        ))}
-                        <VerifiedBadge />
-                      </div>
-                      <p className="gr-card__text">{r.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <button className="gr-arrow gr-arrow--right" onClick={revNext} aria-label="Próximo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-          </div>
+          <GoogleReviewsSlider />
           <div style={{ textAlign: 'center', marginTop: '32px' }}>
             <a href={waUrl} className="btn-green" target="_blank" rel="noopener noreferrer">Faça seu orçamento</a>
             <p style={{ fontSize: '12px', color: 'rgba(255,255,255,.6)', marginTop: '10px' }}>Orçamento grátis · pedidos a partir de {data.minPcs} peças</p>
@@ -614,8 +585,8 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
               {data.faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className={`faq-item${faqOpen === idx ? ' open' : ''}`}
-                  onClick={() => setFaqOpen(faqOpen === idx ? -1 : idx)}
+                  className={`faq-item${faqOpen.includes(idx) ? ' open' : ''}`}
+                  onClick={() => setFaqOpen((prev) => (prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]))}
                 >
                   <div className="faq-q">
                     {faq.q}

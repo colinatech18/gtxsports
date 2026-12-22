@@ -435,7 +435,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     hero: {
       imagemUrl: '/img/assets/futebol-segmento.webp',
       tag: 'A partir de 10 peças',
-      titulo: 'Uniformes de futebol <br>do jeito que você <span>sempre quis</span>',
+      titulo: 'Uniformes de futebol do jeito que <span>você sempre quis</span>',
       descricao: 'Camisa, shorts e meião com sublimação total. Cores firmes, tecido que aguenta o jogo inteiro e design 100% do seu time. Entregue no Brasil todo.',
       ctaTexto: 'Orçamento no WhatsApp',
       simuladorTexto: 'Simule seu uniforme',
@@ -505,7 +505,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
       descricao: 'Acesse o simulador 3D da GTX Sports. Escolha cores, coloque o escudo e veja como vai ficar, sem sair de casa.',
     },
     faq: {
-      titulo: 'Tudo sobre o kit que veste seu time',
+      titulo: 'Tudo o que você precisa saber',
       descricao: 'Camisa, shorts e meião: o que técnicos e dirigentes precisam saber antes do fardamento.',
       perguntas: [
         { pergunta: 'Qual é o pedido mínimo para fardamento de futebol?', resposta: 'O pedido mínimo é de <strong>10 kits</strong> (camisa + shorts + meião). Ideal para escolinhas, times amadores e equipes de pelada.' },
@@ -1191,20 +1191,42 @@ const SEGMENT_DATA: SegmentSeed[] = [
   },
 ];
 
-export async function seedSegmentos(payload: Payload): Promise<void> {
+/**
+ * Popula a coleção `segmentos` com os dados iniciais.
+ *
+ * Por padrão é NÃO destrutivo: se já existir qualquer segmento, não faz nada.
+ * Com `{ reset: true }` apaga todos os segmentos existentes e recria a partir de SEGMENT_DATA
+ * (descarta edições feitas no admin).
+ *
+ * Não é chamado automaticamente (nem no `onInit`): precisa ser invocado manualmente.
+ */
+export async function seedSegmentos(
+  payload: Payload,
+  options: { reset?: boolean } = {},
+): Promise<void> {
+  const { reset = false } = options;
+
   const existing = await payload.find({
     collection: 'segmentos',
     limit: 100,
+    depth: 0,
   });
 
   if (existing.totalDocs > 0) {
-    payload.logger.info(`♻️  Clearing ${existing.totalDocs} existing segment(s) for re-seed...`);
+    if (!reset) {
+      payload.logger.info(
+        `⏭️  Segmentos já populada (${existing.totalDocs} documento(s)). Nada a fazer. Use --reset para apagar e recriar.`,
+      );
+      return;
+    }
+
+    payload.logger.warn(`♻️  --reset: apagando ${existing.totalDocs} segmento(s) existente(s)...`);
     for (const doc of existing.docs) {
       await payload.delete({ collection: 'segmentos', id: doc.id });
     }
   }
 
-  payload.logger.info('🌱 Seeding Segmentos collection with 7 segments...');
+  payload.logger.info(`🌱 Populando coleção Segmentos com ${SEGMENT_DATA.length} segmentos...`);
 
   for (const seg of SEGMENT_DATA) {
     try {
@@ -1212,11 +1234,11 @@ export async function seedSegmentos(payload: Payload): Promise<void> {
         collection: 'segmentos',
         data: seg as never,
       });
-      payload.logger.info(`  ✓ Created segment: ${seg.nome} (${seg.slug})`);
+      payload.logger.info(`  ✓ Criado: ${seg.nome} (${seg.slug})`);
     } catch (err) {
-      payload.logger.error(`  ✗ Failed to create segment ${seg.slug}: ${err}`);
+      payload.logger.error(`  ✗ Falha ao criar ${seg.slug}: ${err}`);
     }
   }
 
-  payload.logger.info('🌱 Segmentos seed complete.');
+  payload.logger.info('🌱 Seed de Segmentos concluído.');
 }

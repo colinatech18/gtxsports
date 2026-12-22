@@ -45,7 +45,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main>
+    <main className="page-home">
       <HomeHero data={data} />
       <HomeSegmentos data={data} />
       <HomeHIW data={data} />
