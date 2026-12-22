@@ -1,15 +1,29 @@
+import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import ComunicacaoVisualContent from "./ComunicacaoVisualContent";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Comunicação Visual em Tecido — GTX Sports",
-  description:
-    "Backdrops, banners, faixas e painéis em tecido com impressão digital de alta resolução. Mais leve, mais bonito e mais prático que a lona.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const data = await payload.findGlobal({ slug: "comunicacao-visual-page" });
+    return buildMetadata({
+      fallbackTitle: "Comunicação Visual em Tecido — GTX Sports",
+      fallbackDescription: "Backdrops, banners, faixas e painéis em tecido com impressão digital de alta resolução. Mais leve, mais bonito e mais prático que a lona.",
+      path: "/comunicacao-visual-tecido",
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
+  } catch {
+    return buildMetadata({
+      fallbackTitle: "Comunicação Visual em Tecido — GTX Sports",
+      fallbackDescription: "Backdrops, banners, faixas e painéis em tecido com impressão digital de alta resolução. Mais leve, mais bonito e mais prático que a lona.",
+      path: "/comunicacao-visual-tecido",
+    });
+  }
+}
 
 export default async function ComunicacaoVisualPage() {
   let data: Record<string, unknown> = {};

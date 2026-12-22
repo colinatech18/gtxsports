@@ -1,10 +1,12 @@
 import type { GlobalConfig } from "payload";
+import { seoFields } from "@/fields/seo";
 
 export const HomePage: GlobalConfig = {
   slug: "home-page",
   label: "Home",
   admin: { group: "Páginas" },
   fields: [
+    seoFields,
     // ── HERO ─────────────────────────────────────
     {
       name: "hero",

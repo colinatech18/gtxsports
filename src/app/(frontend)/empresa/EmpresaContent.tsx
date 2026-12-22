@@ -244,7 +244,7 @@ export default function EmpresaContent({ data }: { data: EmpresaData }) {
           <div className="timeline">
             <div className="tl-item anim">
               <div className="tl-content">
-                <div className="tl-year">2011</div>
+                <div className="tl-year">2000</div>
                 <div className="tl-title">O começo de tudo</div>
                 <p className="tl-desc">
                   A GTX Sports nasce em Mato Grosso como uma pequena confecção
@@ -258,7 +258,7 @@ export default function EmpresaContent({ data }: { data: EmpresaData }) {
               <div className="tl-left" />
               <div className="tl-center"><div className="tl-dot" /></div>
               <div className="tl-content">
-                <div className="tl-year">2000</div>
+                <div className="tl-year">2011</div>
                 <div className="tl-title">Expansão regional</div>
                 <p className="tl-desc">
                   Com a crescente demanda, a empresa amplia sua produção e começa

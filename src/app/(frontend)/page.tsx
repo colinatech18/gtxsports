@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
+import { buildMetadata } from "@/lib/seo";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeSegmentos } from "@/components/home/HomeSegmentos";
 import { HomeHIW } from "@/components/home/HomeHIW";
@@ -12,8 +14,26 @@ import { HomePortfolio } from "@/components/home/HomePortfolio";
 import { HomeSimulador } from "@/components/home/HomeSimulador";
 import { HomeFinalCTA } from "@/components/home/HomeFinalCTA";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
-
 export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const data = await payload.findGlobal({ slug: "home-page" });
+    return buildMetadata({
+      fallbackTitle: "GTX Sports — Uniformes Esportivos Personalizados",
+      fallbackDescription: "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+      path: "/",
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
+  } catch {
+    return buildMetadata({
+      fallbackTitle: "GTX Sports — Uniformes Esportivos Personalizados",
+      fallbackDescription: "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+      path: "/",
+    });
+  }
+}
 
 export default async function HomePage() {
   let data: Record<string, unknown> = {};

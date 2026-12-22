@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Montserrat, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 
@@ -24,12 +25,73 @@ export const metadata: Metadata = {
   description:
     "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
   icons: { icon: "/favicon.ico" },
+  metadataBase: new URL("https://gtxsports.com.br"),
+  openGraph: {
+    title: "GTX Sports — Uniformes Esportivos Personalizados",
+    description:
+      "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+    url: "https://gtxsports.com.br",
+    siteName: "GTX Sports",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GTX Sports — Uniformes Esportivos Personalizados",
+    description:
+      "Fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+  },
+  verification: {
+    google: "3YwVlag9PS-SSebEMKgnesCWXtfwzvZzsOjRF9AbpgY",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "GTX Sports",
+  url: "https://gtxsports.com.br",
+  description:
+    "Fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "São Paulo",
+    addressRegion: "SP",
+    addressCountry: "BR",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-br" className={`${montserrat.variable} ${barlowCondensed.variable}`}>
       <body>
+        <Script
+          id="gtm"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJQZZZ8C');`,
+          }}
+        />
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KJQZZZ8C"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Header />
         <ScrollAnimations />
         {children}

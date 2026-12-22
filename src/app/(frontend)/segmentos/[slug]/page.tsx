@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPayload } from 'payload';
 import configPromise from '@/payload.config';
+import { buildMetadata } from '@/lib/seo';
 import { SEGMENTS } from './segmentosData';
 import SegmentoContent from './SegmentoContent';
 import type { SegmentData } from './segmentosData';
@@ -28,10 +29,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = SEGMENTS[slug];
   if (!data) return { title: 'Segmento — GTX Sports' };
-  return {
-    title: `${SEGMENT_NAMES[slug] ?? slug} — GTX Sports`,
-    description: data.heroDesc,
-  };
+
+  const fallbackTitle = `${SEGMENT_NAMES[slug] ?? slug} — GTX Sports`;
+  const fallbackDesc = data.heroDesc;
+
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const docs = await payload.find({ collection: 'segmentos', where: { slug: { equals: slug } }, limit: 1 });
+    const doc = docs.docs[0] as Record<string, unknown> | undefined;
+    return buildMetadata({
+      fallbackTitle,
+      fallbackDescription: fallbackDesc,
+      path: `/segmentos/${slug}`,
+      seo: doc?.seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
+  } catch {
+    return buildMetadata({
+      fallbackTitle,
+      fallbackDescription: fallbackDesc,
+      path: `/segmentos/${slug}`,
+    });
+  }
 }
 
 function mapPayloadToSegment(doc: Record<string, unknown>, fallback: SegmentData): SegmentData {
