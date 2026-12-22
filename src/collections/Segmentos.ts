@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { seoFields } from "@/fields/seo";
 
 export const Segmentos: CollectionConfig = {
   slug: "segmentos",
@@ -479,25 +480,6 @@ export const Segmentos: CollectionConfig = {
       ],
     },
 
-    // ── SEO ──────────────────────────────────────
-    {
-      name: "seo",
-      label: "SEO",
-      type: "group",
-      fields: [
-        { name: "titulo", label: "Título da página (meta title)", type: "text" },
-        {
-          name: "descricao",
-          label: "Descrição (meta description)",
-          type: "textarea",
-        },
-        {
-          name: "imagemOg",
-          label: "Imagem Open Graph",
-          type: "upload",
-          relationTo: "media",
-        },
-      ],
-    },
+    seoFields,
   ],
 };

@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { seoFields } from "@/fields/seo";
 
 export const TrofeusMedalhasPage: GlobalConfig = {
   slug: "trofeus-medalhas-page",
@@ -246,14 +247,6 @@ export const TrofeusMedalhasPage: GlobalConfig = {
         },
       ],
     },
-    {
-      name: "seo",
-      label: "SEO",
-      type: "group",
-      fields: [
-        { name: "titulo", label: "Meta title", type: "text" },
-        { name: "descricao", label: "Meta description", type: "textarea" },
-      ],
-    },
+    seoFields,
   ],
 };

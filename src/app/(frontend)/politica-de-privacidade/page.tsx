@@ -1,14 +1,30 @@
+import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade — GTX Sports",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const data = await payload.findGlobal({ slug: "politica-page" });
+    return buildMetadata({
+      fallbackTitle: "Política de Privacidade — GTX Sports",
+      fallbackDescription: "Política de privacidade da GTX Sports.",
+      path: "/politica-de-privacidade",
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
+  } catch {
+    return buildMetadata({
+      fallbackTitle: "Política de Privacidade — GTX Sports",
+      fallbackDescription: "Política de privacidade da GTX Sports.",
+      path: "/politica-de-privacidade",
+    });
+  }
+}
 
-type PoliticaDoc = { titulo?: string; conteudo?: unknown; seo?: { titulo?: string; descricao?: string } };
+type PoliticaDoc = { titulo?: string; conteudo?: unknown; seo?: Record<string, unknown> };
 
 export default async function PoliticaPage() {
   let doc: PoliticaDoc = {};

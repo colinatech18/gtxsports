@@ -1,15 +1,29 @@
+import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import MoedasContent from "./MoedasContent";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Moedas Personalizadas — GTX Sports",
-  description:
-    "Moedas personalizadas em metal com impressão digital UV e corte a laser. Design exclusivo frente e verso para eventos, empresas e colecionadores.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const data = await payload.findGlobal({ slug: "moedas-page" });
+    return buildMetadata({
+      fallbackTitle: "Moedas Personalizadas — GTX Sports",
+      fallbackDescription: "Moedas personalizadas em metal com impressão digital UV e corte a laser. Design exclusivo frente e verso para eventos, empresas e colecionadores.",
+      path: "/moedas-personalizadas",
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
+  } catch {
+    return buildMetadata({
+      fallbackTitle: "Moedas Personalizadas — GTX Sports",
+      fallbackDescription: "Moedas personalizadas em metal com impressão digital UV e corte a laser. Design exclusivo frente e verso para eventos, empresas e colecionadores.",
+      path: "/moedas-personalizadas",
+    });
+  }
+}
 
 export default async function MoedasPage() {
   let data: Record<string, unknown> = {};
