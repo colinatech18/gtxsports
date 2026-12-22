@@ -5,11 +5,47 @@ import path from "path";
 const payloadConfigPath = path.resolve(process.cwd(), "src/payload.config.ts");
 
 const nextConfig: NextConfig = {
+  trailingSlash: true,
   async redirects() {
     return [
       {
         source: "/segmentos/fitness",
         destination: "/segmentos/fitness-e-running",
+        permanent: true,
+      },
+      {
+        source: "/sobre-nos",
+        destination: "/empresa",
+        permanent: true,
+      },
+      {
+        source: "/futebol-americano",
+        destination: "/segmentos/futebol-americano",
+        permanent: true,
+      },
+      {
+        source: "/sample-page",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/hello-world",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/wp-admin",
+        destination: "/admin",
+        permanent: true,
+      },
+      {
+        source: "/segmentos",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/segmentos/atletica",
+        destination: "/",
         permanent: true,
       },
     ];
