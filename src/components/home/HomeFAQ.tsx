@@ -50,9 +50,7 @@ export function HomeFAQ({ data }: Props) {
                     </svg>
                   </div>
                 </div>
-                {openIdx === i && (
-                  <div className="faq-a" dangerouslySetInnerHTML={{ __html: faq.a }} />
-                )}
+                <div className="faq-a" dangerouslySetInnerHTML={{ __html: faq.a }} />
               </div>
             ))}
           </div>

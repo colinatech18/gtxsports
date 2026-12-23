@@ -418,7 +418,7 @@ export function TrofeuV2Content({ data = {} }: { data?: Record<string, unknown> 
               {FAQS.map((faq, i) => (
                 <details key={i} open={openFaq === i} onClick={(e) => { e.preventDefault(); setOpenFaq(openFaq === i ? -1 : i); }}>
                   <summary>{faq.q}</summary>
-                  {openFaq === i && <p>{faq.a}</p>}
+                  <p>{faq.a}</p>
                 </details>
               ))}
             </div>

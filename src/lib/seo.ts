@@ -65,6 +65,9 @@ export function buildMetadata({
     robots: {
       index: !seo?.noIndex,
       follow: !seo?.noFollow,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   };
 }

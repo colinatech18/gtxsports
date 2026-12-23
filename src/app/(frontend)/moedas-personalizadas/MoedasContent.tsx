@@ -289,7 +289,7 @@ export default function MoedasContent({ data }: { data: Record<string, unknown> 
                     key={i}
                     className={`hero-rotator__word${i === rotatorIdx ? " active" : ""}${i === exitIdx ? " exit" : ""}`}
                   >
-                    {w}
+                    {w}{" "}
                   </span>
                 ))}
               </span>{" "}

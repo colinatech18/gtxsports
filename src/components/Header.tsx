@@ -9,7 +9,6 @@ import { SIMULADOR_URL, WA_ORCAMENTO } from "@/data/contato";
 const SOLID_NAV_PAGES = [
   "/moedas-personalizadas",
   "/trofeus-e-medalhas",
-  "/trofeus",
   "/trofeu",
   "/politica-de-privacidade",
 ];
