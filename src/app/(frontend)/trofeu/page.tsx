@@ -11,15 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "trofeus-v2-page" });
     return buildMetadata({
-      fallbackTitle: "Troféus Personalizados — GTX Sports",
-      fallbackDescription: "Troféus personalizados com design exclusivo, corte a laser e impressão UV. Do campeonato à homenagem, dê à premiação a identidade do seu evento.",
+      fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
+      fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
       path: "/trofeu",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Troféus Personalizados — GTX Sports",
-      fallbackDescription: "Troféus personalizados com design exclusivo, corte a laser e impressão UV. Do campeonato à homenagem, dê à premiação a identidade do seu evento.",
+      fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
+      fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
       path: "/trofeu",
     });
   }

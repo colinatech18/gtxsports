@@ -11,15 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "empresa-page" });
     return buildMetadata({
-      fallbackTitle: "Empresa — GTX Sports",
-      fallbackDescription: "Conheça a história, valores e estrutura da GTX Sports, fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+      fallbackTitle: "Fabricante de Uniformes Esportivos desde 2011 | GTX Sports",
+      fallbackDescription: "Mais de 15 anos fabricando uniformes esportivos com qualidade e tecnologia. Conheça a GTX Sports: história, valores e por que somos referência no Centro-Oeste.",
       path: "/empresa",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Empresa — GTX Sports",
-      fallbackDescription: "Conheça a história, valores e estrutura da GTX Sports, fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+      fallbackTitle: "Fabricante de Uniformes Esportivos desde 2011 | GTX Sports",
+      fallbackDescription: "Mais de 15 anos fabricando uniformes esportivos com qualidade e tecnologia. Conheça a GTX Sports: história, valores e por que somos referência no Centro-Oeste.",
       path: "/empresa",
     });
   }

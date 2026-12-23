@@ -11,14 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "trofeus-medalhas-page" });
     return buildMetadata({
-      fallbackTitle: "Medalhas e Troféus Personalizados — GTX Sports",
+      fallbackTitle: "Troféus e Medalhas - GTX Sports",
       fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
       path: "/trofeus-e-medalhas",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Medalhas e Troféus Personalizados — GTX Sports",
+      fallbackTitle: "Troféus e Medalhas - GTX Sports",
       fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
       path: "/trofeus-e-medalhas",
     });

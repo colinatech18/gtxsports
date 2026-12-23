@@ -10,15 +10,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "politica-page" });
     return buildMetadata({
-      fallbackTitle: "Política de Privacidade — GTX Sports",
-      fallbackDescription: "Política de privacidade da GTX Sports.",
+      fallbackTitle: "Política de Privacidade - GTX Sports",
+      fallbackDescription: "A sua privacidade é importante para nós. É política da GTX Sports respeitar a sua privacidade em relação a qualquer informação que possamos coletar no site gtxsports.com.br.",
       path: "/politica-de-privacidade",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Política de Privacidade — GTX Sports",
-      fallbackDescription: "Política de privacidade da GTX Sports.",
+      fallbackTitle: "Política de Privacidade - GTX Sports",
+      fallbackDescription: "A sua privacidade é importante para nós. É política da GTX Sports respeitar a sua privacidade em relação a qualquer informação que possamos coletar no site gtxsports.com.br.",
       path: "/politica-de-privacidade",
     });
   }
