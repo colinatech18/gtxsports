@@ -11,14 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "bandeiras-page" });
     return buildMetadata({
-      fallbackTitle: "Bandeiras, Bandeirões e Faixas Personalizadas — GTX Sports",
+      fallbackTitle: "Bandeiras, Bandeirões e Faixas - GTX Sports",
       fallbackDescription: "Bandeiras, bandeirões e faixas personalizadas sob medida, com cores vibrantes e acabamento resistente para torcidas, empresas, eventos, lojas e campanhas em todo o Brasil.",
       path: "/bandeiras-bandeiroes-e-faixas",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Bandeiras, Bandeirões e Faixas Personalizadas — GTX Sports",
+      fallbackTitle: "Bandeiras, Bandeirões e Faixas - GTX Sports",
       fallbackDescription: "Bandeiras, bandeirões e faixas personalizadas sob medida, com cores vibrantes e acabamento resistente para torcidas, empresas, eventos, lojas e campanhas em todo o Brasil.",
       path: "/bandeiras-bandeiroes-e-faixas",
     });

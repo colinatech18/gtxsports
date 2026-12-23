@@ -6,6 +6,9 @@ const payloadConfigPath = path.resolve(process.cwd(), "src/payload.config.ts");
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  experimental: {
+    globalNotFound: true,
+  },
   async redirects() {
     return [
       {

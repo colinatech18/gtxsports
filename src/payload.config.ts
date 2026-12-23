@@ -7,6 +7,10 @@ import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { Media } from "./collections/Media";
+import { Redirect404Logs } from "./collections/Redirect404Logs";
+import { RedirectGroups } from "./collections/RedirectGroups";
+import { RedirectLogs } from "./collections/RedirectLogs";
+import { Redirects } from "./collections/Redirects";
 import { Segmentos } from "./collections/Segmentos";
 import { Users } from "./collections/Users";
 
@@ -33,7 +37,15 @@ export default buildConfig({
       titleSuffix: "— GTX Sports Admin",
     },
   },
-  collections: [Users, Media, Segmentos],
+  collections: [
+    Users,
+    Media,
+    Segmentos,
+    RedirectGroups,
+    Redirects,
+    RedirectLogs,
+    Redirect404Logs,
+  ],
   globals: [
     SiteConfig,
     HomePage,

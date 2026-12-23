@@ -21,15 +21,15 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "GTX Sports — Uniformes Esportivos Personalizados",
+  title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
   description:
-    "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+    "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
   icons: { icon: "/favicon.ico" },
   metadataBase: new URL("https://gtxsports.com.br"),
   openGraph: {
-    title: "GTX Sports — Uniformes Esportivos Personalizados",
+    title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
     description:
-      "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+      "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
     url: "https://gtxsports.com.br",
     siteName: "GTX Sports",
     locale: "pt_BR",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GTX Sports — Uniformes Esportivos Personalizados",
+    title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
     description:
-      "Fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+      "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
   },
   verification: {
     google: "3YwVlag9PS-SSebEMKgnesCWXtfwzvZzsOjRF9AbpgY",

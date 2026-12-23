@@ -11,15 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "moedas-page" });
     return buildMetadata({
-      fallbackTitle: "Moedas Personalizadas — GTX Sports",
-      fallbackDescription: "Moedas personalizadas em metal com impressão digital UV e corte a laser. Design exclusivo frente e verso para eventos, empresas e colecionadores.",
+      fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
+      fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
       path: "/moedas-personalizadas",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "Moedas Personalizadas — GTX Sports",
-      fallbackDescription: "Moedas personalizadas em metal com impressão digital UV e corte a laser. Design exclusivo frente e verso para eventos, empresas e colecionadores.",
+      fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
+      fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
       path: "/moedas-personalizadas",
     });
   }

@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "home-page" });
     return buildMetadata({
-      fallbackTitle: "GTX Sports — Uniformes Esportivos Personalizados",
-      fallbackDescription: "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+      fallbackTitle: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+      fallbackDescription: "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
       path: "/",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
     return buildMetadata({
-      fallbackTitle: "GTX Sports — Uniformes Esportivos Personalizados",
-      fallbackDescription: "Fabricante de uniformes esportivos personalizados há mais de 15 anos. Tecido UV 50+, impressão digital, pedido mínimo de 20 peças.",
+      fallbackTitle: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+      fallbackDescription: "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
       path: "/",
     });
   }

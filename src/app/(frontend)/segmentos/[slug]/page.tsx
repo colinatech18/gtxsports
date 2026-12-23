@@ -11,14 +11,34 @@ export const revalidate = 60;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const SEGMENT_NAMES: Record<string, string> = {
-  'pesca-esportiva': 'Camisas de Pesca Personalizada UV 50+',
-  'ciclismo': 'Uniformes de Ciclismo Personalizados',
-  'futebol': 'Uniformes de Futebol Personalizados',
-  'futebol-americano': 'Jerseys de Futebol Americano Personalizados',
-  'fitness-e-running': 'Roupas Fitness e Running Personalizadas',
-  'corporativo': 'Uniformes Corporativos Personalizados',
-  'camisetas': 'Camisetas Personalizadas para Eventos e Grupos',
+const SEGMENT_SEO: Record<string, { title: string; description?: string }> = {
+  'camisetas': {
+    title: 'Camisetas Personalizadas para Eventos no Mato Grosso | GTX',
+    description: 'Uniformize seu evento do jeito certo. Camisetas personalizadas para eventos em Cuiabá/MT com tecido de qualidade e entrega no prazo a partir de 10 peças.',
+  },
+  'ciclismo': {
+    title: 'Uniformes de Ciclismo Personalizados no Mato Grosso | GTX',
+    description: 'Uniformes de ciclismo personalizados em Cuiabá/MT com tecido aerodinâmico, sublimação e UV 50+. Bretelle e camisa para grupos a partir de 10 peças. GTX Sports. Peça já!',
+  },
+  'corporativo': {
+    title: 'Uniformes Corporativos Personalizados no Mato Grosso | GTX',
+    description: 'Uniformes corporativos personalizados em Cuiabá/MT com logo, cores e marca da sua empresa. Tecido de qualidade e entrega para todo o Brasil a partir de 10 peças.',
+  },
+  'fitness-e-running': {
+    title: 'Roupas Fitness para Academia e Corrida no Mato Grosso | GTX',
+    description: 'Roupas fitness personalizadas em Cuiabá/MT com dry-fit, sublimação e UV 50+. Shorts e camisas para treinos, academia, assessorias e grupos de corrida.',
+  },
+  'futebol': {
+    title: 'Fardamentos de Futebol Personalizados no Mato Grosso | GTX',
+    description: 'Kit completo de fardamentos de futebol personalizados em Cuiabá/MT: camisa, shorts e meião com sublimação e tecido resistente. A partir de 10 kits.',
+  },
+  'futebol-americano': {
+    title: 'Futebol Americano - GTX Sports',
+  },
+  'pesca-esportiva': {
+    title: 'Camisas de Pesca Personalizadas com UV no Mato Grosso | GTX',
+    description: 'Camisas de pesca personalizadas em Cuiabá/MT com a arte do seu grupo. Proteção UV 50+, dry-fit e sublimação digital. Entrega nacional a partir de 10 peças.',
+  },
 };
 
 export function generateStaticParams() {
@@ -30,8 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = SEGMENTS[slug];
   if (!data) return { title: 'Segmento — GTX Sports' };
 
-  const fallbackTitle = `${SEGMENT_NAMES[slug] ?? slug} — GTX Sports`;
-  const fallbackDesc = data.heroDesc;
+  const segSeo = SEGMENT_SEO[slug];
+  const fallbackTitle = segSeo?.title ?? `${slug} — GTX Sports`;
+  const fallbackDesc = segSeo?.description ?? data.heroDesc;
 
   try {
     const payload = await getPayload({ config: configPromise });
