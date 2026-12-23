@@ -13,17 +13,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/segmentos/fitness",
-        destination: "/segmentos/fitness-e-running",
+        destination: "/segmentos/fitness-e-running/",
         permanent: true,
       },
       {
         source: "/sobre-nos",
-        destination: "/empresa",
+        destination: "/empresa/",
         permanent: true,
       },
       {
         source: "/futebol-americano",
-        destination: "/segmentos/futebol-americano",
+        destination: "/segmentos/futebol-americano/",
         permanent: true,
       },
       {
@@ -42,13 +42,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/segmentos",
-        destination: "/",
+        source: "/trofeus",
+        destination: "/trofeus-e-medalhas/",
         permanent: true,
       },
       {
-        source: "/segmentos/atletica",
-        destination: "/",
+        source: "/sitemap_index.xml",
+        destination: "/sitemap.xml",
         permanent: true,
       },
     ];

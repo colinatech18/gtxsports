@@ -1033,7 +1033,7 @@ const SEGMENT_DATA: SegmentSeed[] = [
     hero: {
       imagemUrl: '/img/assets/camisetas-page/hero-camisetas.png',
       tag: 'A partir de 20 peças',
-      titulo: 'Camisetas personalizadas <br>para eventos e grupos<br> com <span>sua marca</span>',
+      titulo: 'Camisetas Personalizadas <br>para eventos e grupos<br> <span>com sua marca</span>',
       descricao: 'Camisetas personalizadas para eventos, grupos e times com sublimação total. Identidade visual única, tecido de qualidade e design exclusivo. Entregue no Brasil todo.',
       ctaTexto: 'Orçamento no WhatsApp',
       simuladorTexto: 'Simule sua camiseta',

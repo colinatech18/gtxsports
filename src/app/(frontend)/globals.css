@@ -204,6 +204,15 @@ nav.scrolled .nav-cats-in a:hover,nav.scrolled-fixed .nav-cats-in a:hover{color:
 .seg-item:hover .seg-thumb img{transform:scale(1.05)}
 .seg-name{font-family:var(--ff-d);font-size:14px;font-weight:700;color:#fff;margin-top:10px}
 .seg-desc{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.5}
+/* PAGE: SEGMENTOS (listagem) */
+.seglist{background:#0a0e14;min-height:70vh;padding:140px 0 90px}
+.seglist-head{text-align:center;max-width:720px;margin:0 auto 48px}
+.seglist-head .sh-title{text-align:center}
+.seglist-intro{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin-top:16px}
+.seglist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.seglist .seg-item{flex:none}
+@media(max-width:900px){.seglist-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.seglist{padding-top:110px}.seglist-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
 
 /* ══════════════════════════════════════
    TESTIMONIALS
@@ -510,6 +519,7 @@ footer{background:#0a0e14;color:#fff;padding:64px 0 0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about-img{border-radius:16px;overflow:hidden}
 .about-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about-sec{overflow-x:clip}
 .about-content .sh-tag{text-align:left;margin-bottom:10px}
 .about-content h2{font-family:var(--ff-d);font-size:clamp(24px,3vw,36px);font-weight:500;line-height:1.2;color:var(--black);margin-bottom:16px}
 .about-content h2 span{color:var(--blue)}
@@ -728,6 +738,7 @@ footer{background:#0a0e14;color:#fff;padding:64px 0 0}
 .tm-importancia__image-frame{border-radius:20px;overflow:hidden;border:1px solid #0047A7;width:100%;max-width:412px}
 .tm-importancia__image{width:100%;height:auto;display:block;object-fit:cover}
 .tm-importancia__title{font-family:var(--ff-d);font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.2;color:#fff;margin-bottom:24px}
+.tm-importancia{overflow-x:clip}
 .tm-importancia__content{max-width:600px}
 .tm-importancia__content p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.85);margin-bottom:18px}
 /* 2.5 STRIP */

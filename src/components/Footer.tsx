@@ -11,6 +11,7 @@ const linksProdutos = [
   { label: "Ciclismo", href: "/segmentos/ciclismo" },
   { label: "Corporativo", href: "/segmentos/corporativo" },
   { label: "Camisetas", href: "/segmentos/camisetas" },
+  { label: "Atléticas e Escolas", href: "/segmentos/atletica" },
   { label: "Fitness & Running", href: "/segmentos/fitness-e-running" },
   { label: "Futebol", href: "/segmentos/futebol" },
   { label: "Pesca Esportiva", href: "/segmentos/pesca-esportiva" },

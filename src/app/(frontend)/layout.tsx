@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
   description:
     "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/favicon.png", shortcut: "/favicon.png", apple: "/favicon.png" },
   metadataBase: new URL("https://gtxsports.com.br"),
   openGraph: {
     title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
@@ -47,22 +47,38 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GTX Sports",
-  url: "https://gtxsports.com.br",
-  description:
-    "Fabricante de uniformes esportivos personalizados há mais de 15 anos.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "São Paulo",
-    addressRegion: "SP",
-    addressCountry: "BR",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gtxsports.com.br/#organization",
+      name: "GTX Sports",
+      url: "https://gtxsports.com.br",
+      description:
+        "Fabricante de uniformes esportivos personalizados há mais de 15 anos.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Cuiabá",
+        addressRegion: "MT",
+        addressCountry: "BR",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gtxsports.com.br/#website",
+      url: "https://gtxsports.com.br",
+      name: "GTX Sports",
+      inLanguage: "pt-BR",
+      publisher: { "@id": "https://gtxsports.com.br/#organization" },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

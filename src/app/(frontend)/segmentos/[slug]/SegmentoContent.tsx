@@ -4,6 +4,27 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import type { SegmentData } from './segmentosData';
 import { CLIENT_LOGOS } from './segmentosData';
 
+/* Deriva um texto alternativo descritivo a partir do nome do arquivo da imagem */
+function imgAlt(src: string, fallback: string): string {
+  try {
+    const file = decodeURIComponent(src.split('/').pop() ?? '');
+    let name = file
+      .replace(/\.[a-z0-9]+$/i, '')
+      .replace(/^(?:c[óo]pia de\s+)+/gi, '')
+      .replace(/\s*\(\d+\)\s*$/g, '')
+      .replace(/\b\d{5,}\b/g, '')
+      .replace(/[_-]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (!name || /^\d+$/.test(name)) return fallback;
+    name = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    name = name.replace(/\buv\b/g, 'UV');
+    return `${name} — GTX Sports`;
+  } catch {
+    return fallback;
+  }
+}
+
 /* ── SVG icon maps (matching the WordPress PHP exactly) ── */
 
 const PROCESS_ICONS: Record<string, React.ReactNode> = {
@@ -158,7 +179,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
           </video>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="hero-video" src={data.heroImage} alt="" />
+          <img className="hero-video" src={data.heroImage} alt={`${data.waText} — GTX Sports`} />
         )}
         <div className="hero-in">
           <div className="hero-tag"><div className="hero-dot" />{data.heroTag}</div>
@@ -243,7 +264,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
             <div className="tech-grid">
               <div className="tech-img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={data.techImage} alt="" />
+                <img src={data.techImage} alt={`${data.waText} em tecido tecnológico — GTX Sports`} />
               </div>
               <div className="tech-content">
                 <div className="tech-tag">
@@ -333,7 +354,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
                 </div>
                 <div className="process-image">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={data.processImage!} alt="" />
+                  <img src={data.processImage!} alt={`Produção de ${data.waText.toLowerCase()} — GTX Sports`} />
                 </div>
               </div>
             ) : (
@@ -442,7 +463,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
                 {data.galleryImages.map((img, idx) => (
                   <div key={idx} className={`gtxgal__slide${idx === galIndex ? ' is-active' : ''}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img} alt={`${data.slug} ${idx + 1}`} />
+                    <img src={img} alt={imgAlt(img, data.waText)} />
                   </div>
                 ))}
                 <button className="gtxgal__arrow gtxgal__arrow--prev" onClick={galPrev} aria-label="Anterior" type="button">
@@ -457,7 +478,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
                   return (
                     <div key={idx} className={`gtxgal__slide${idx === galIndex ? ' is-active' : ''}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={data.galleryImages[si]} alt={`${data.slug} ${si + 1}`} />
+                      <img src={data.galleryImages[si]} alt={imgAlt(data.galleryImages[si], data.waText)} />
                     </div>
                   );
                 })}
@@ -483,7 +504,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
                   type="button"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img} alt={`${data.slug} ${idx + 1}`} />
+                  <img src={img} alt={imgAlt(img, data.waText)} />
                 </button>
               ))}
             </div>
@@ -502,7 +523,7 @@ export default function SegmentoContent({ data }: { data: SegmentData }) {
             <div className="ben-grid">
               <div className="ben-image">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={data.benImage} alt="" loading="lazy" />
+                <img src={data.benImage} alt={`Benefícios de ${data.waText.toLowerCase()} — GTX Sports`} loading="lazy" />
               </div>
               <ul className="ben-list">
                 {data.benefits.map((ben, idx) => (

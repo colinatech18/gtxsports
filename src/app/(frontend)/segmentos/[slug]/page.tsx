@@ -39,6 +39,10 @@ const SEGMENT_SEO: Record<string, { title: string; description?: string }> = {
     title: 'Camisas de Pesca Personalizadas com UV no Mato Grosso | GTX',
     description: 'Camisas de pesca personalizadas em Cuiabá/MT com a arte do seu grupo. Proteção UV 50+, dry-fit e sublimação digital. Entrega nacional a partir de 10 peças.',
   },
+  'atletica': {
+    title: 'Uniformes Personalizados para Atléticas no Mato Grosso | GTX',
+    description: 'Camisetas e uniformes personalizados para atléticas universitárias e escolas em Cuiabá/MT. Brasão, cores e identidade da sua atlética com sublimação e proteção UV 50+. A partir de 20 peças.',
+  },
 };
 
 export function generateStaticParams() {
