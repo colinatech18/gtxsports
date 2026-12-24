@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Fabricante de Uniformes Esportivos desde 2011 | GTX Sports",
       fallbackDescription: "Mais de 15 anos fabricando uniformes esportivos com qualidade e tecnologia. Conheça a GTX Sports: história, valores e por que somos referência no Centro-Oeste.",
       path: "/empresa",
+      ogType: "article",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Fabricante de Uniformes Esportivos desde 2011 | GTX Sports",
       fallbackDescription: "Mais de 15 anos fabricando uniformes esportivos com qualidade e tecnologia. Conheça a GTX Sports: história, valores e por que somos referência no Centro-Oeste.",
       path: "/empresa",
+      ogType: "article",
     });
   }
 }

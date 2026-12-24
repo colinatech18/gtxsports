@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Montserrat, Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ScrollAnimations } from "@/components/ScrollAnimations";
 
-const montserrat = Montserrat({
+// Fontes auto-hospedadas (next/font/local) para não depender do Google Fonts
+// no build (bug intermitente do Turbopack: vercel/next.js#99114).
+// Arquivos = subset latin do Google, mesmos pesos/estilos/display/variáveis CSS.
+// Montserrat é fonte variável (um arquivo por estilo cobre os pesos 300–900,
+// equivalente a weight ["300".."900"]); Barlow Condensed vem em instâncias 700 e 900.
+const montserrat = localFont({
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  display: "swap",
+  src: [
+    { path: "./fonts/Montserrat-normal.woff2", weight: "300 900", style: "normal" },
+    { path: "./fonts/Montserrat-italic.woff2", weight: "300 900", style: "italic" },
+  ],
 });
 
-const barlowCondensed = Barlow_Condensed({
+const barlowCondensed = localFont({
   variable: "--font-barlow-condensed",
-  subsets: ["latin"],
-  weight: ["700", "900"],
+  display: "swap",
+  src: [
+    { path: "./fonts/BarlowCondensed-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/BarlowCondensed-900-normal.woff2", weight: "900", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {

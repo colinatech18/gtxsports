@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
       fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
       path: "/moedas-personalizadas",
+      ogType: "article",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
       fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
       path: "/moedas-personalizadas",
+      ogType: "article",
     });
   }
 }

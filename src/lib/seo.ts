@@ -20,6 +20,10 @@ interface BuildMetadataOptions {
   fallbackDescription?: string;
   path?: string;
   seo?: SeoData | null;
+  /** og:type do Open Graph. A produção (Yoast) usa "article" nas páginas internas e "website" só na home. */
+  ogType?: "website" | "article";
+  /** Remove description, og:description e twitter:description (produção não tem nenhum dos três nessa página). */
+  omitDescription?: boolean;
 }
 
 export function buildMetadata({
@@ -27,6 +31,8 @@ export function buildMetadata({
   fallbackDescription,
   path = "/",
   seo,
+  ogType = "website",
+  omitDescription = false,
 }: BuildMetadataOptions): Metadata {
   const title = seo?.titulo || fallbackTitle;
   const description = seo?.descricao || fallbackDescription || "";
@@ -45,21 +51,22 @@ export function buildMetadata({
 
   return {
     title,
-    description,
+    // null remove a meta description e impede herdar o default do layout raiz.
+    description: omitDescription ? null : description,
     alternates: { canonical },
     openGraph: {
       title: ogTitle,
-      description: ogDesc,
+      ...(omitDescription ? {} : { description: ogDesc }),
       url: canonical,
       siteName: "GTX Sports",
       locale: "pt_BR",
-      type: "website",
+      type: ogType,
       ...(ogImageUrl ? { images: [{ url: ogImageUrl }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
-      description: ogDesc,
+      ...(omitDescription ? {} : { description: ogDesc }),
       ...(ogImageUrl ? { images: [ogImageUrl] } : {}),
     },
     robots: {
