@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
       fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
       path: "/trofeu",
+      ogType: "article",
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
       fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
       path: "/trofeu",
+      ogType: "article",
     });
   }
 }

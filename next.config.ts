@@ -22,9 +22,9 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/futebol-americano",
-        destination: "/segmentos/futebol-americano/",
-        permanent: true,
+        source: "/segmentos/futebol-americano",
+        destination: "/futebol-americano/",
+        statusCode: 301,
       },
       {
         source: "/sample-page",

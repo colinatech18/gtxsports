@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Bandeiras, Bandeirões e Faixas - GTX Sports",
       fallbackDescription: "Bandeiras, bandeirões e faixas personalizadas sob medida, com cores vibrantes e acabamento resistente para torcidas, empresas, eventos, lojas e campanhas em todo o Brasil.",
       path: "/bandeiras-bandeiroes-e-faixas",
+      ogType: "article",
+      omitDescription: true,
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
@@ -21,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Bandeiras, Bandeirões e Faixas - GTX Sports",
       fallbackDescription: "Bandeiras, bandeirões e faixas personalizadas sob medida, com cores vibrantes e acabamento resistente para torcidas, empresas, eventos, lojas e campanhas em todo o Brasil.",
       path: "/bandeiras-bandeiroes-e-faixas",
+      ogType: "article",
+      omitDescription: true,
     });
   }
 }

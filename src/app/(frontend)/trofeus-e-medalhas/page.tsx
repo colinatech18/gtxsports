@@ -14,6 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Troféus e Medalhas - GTX Sports",
       fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
       path: "/trofeus-e-medalhas",
+      ogType: "article",
+      omitDescription: true,
       seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
     });
   } catch {
@@ -21,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
       fallbackTitle: "Troféus e Medalhas - GTX Sports",
       fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
       path: "/trofeus-e-medalhas",
+      ogType: "article",
+      omitDescription: true,
     });
   }
 }
