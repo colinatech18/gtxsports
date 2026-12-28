@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import { getSeoMetadata } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import { TrofeusMedalhasPage } from "@/components/trofeus/TrofeusMedalhasPage";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const path = "/trofeus-e-medalhas";
   try {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "trofeus-medalhas-page" });
-    return getSeoMetadata(
-      (data as Record<string, unknown>).meta as Parameters<typeof getSeoMetadata>[0],
-      { path },
-    );
+    return buildMetadata({
+      fallbackTitle: "Troféus e Medalhas - GTX Sports",
+      fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
+      path: "/trofeus-e-medalhas",
+      ogType: "article",
+      omitDescription: true,
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
   } catch {
-    return getSeoMetadata(null, { path });
+    return buildMetadata({
+      fallbackTitle: "Troféus e Medalhas - GTX Sports",
+      fallbackDescription: "Medalhas e troféus personalizados, produzidos com tecnologia de ponta para garantir um acabamento impecável e durabilidade superior. Transforme conquistas em lembranças eternas!",
+      path: "/trofeus-e-medalhas",
+      ogType: "article",
+      omitDescription: true,
+    });
   }
 }
 

@@ -25,7 +25,7 @@ const BEN_ICONS = [
 export function HomeBeneficios({ data }: Props) {
   const ben = ((data as { beneficios?: Ben }).beneficios) ?? {} as Ben;
 
-  const imgSrc = ben.imagem && typeof ben.imagem === "object" ? (ben.imagem as { url?: string }).url : ben.imagem;
+  const imgSrc = typeof ben.imagem === "object" ? (ben.imagem as { url?: string }).url : ben.imagem;
   const benImage = imgSrc ?? "/img/assets/homem-mulher.webp";
   const titulo = ben.titulo ?? "Empresa Nº1 em uniformes e camisetas personalizadas";
   const descricao = ben.descricao ?? "Quando você investe em um uniforme de qualidade, quem ganha é a empresa, o colaborador e o cliente que enxerga profissionalismo.";
