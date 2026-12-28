@@ -1,3 +1,5 @@
+import { SegmentosAutoScroll } from "./SegmentosAutoScroll";
+
 interface Props { data: Record<string, unknown> }
 
 const DEFAULT_SEGMENTS = [
@@ -47,6 +49,7 @@ export function HomeSegmentos({ data }: Props) {
           )}
         </div>
       </div>
+      <SegmentosAutoScroll />
     </section>
   );
 }

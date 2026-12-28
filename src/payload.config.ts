@@ -13,7 +13,6 @@ import { RedirectLogs } from "./collections/RedirectLogs";
 import { Redirects } from "./collections/Redirects";
 import { Segmentos } from "./collections/Segmentos";
 import { Users } from "./collections/Users";
-import { seedSegmentos } from "./seed/segmentos";
 
 import { BandeirasPage } from "./globals/BandeirasPage";
 import { ComunicacaoVisualPage } from "./globals/ComunicacaoVisualPage";
@@ -29,9 +28,6 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 export default buildConfig({
-  async onInit(payload) {
-    await seedSegmentos(payload);
-  },
   admin: {
     user: Users.slug,
     importMap: {

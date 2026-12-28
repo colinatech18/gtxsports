@@ -46,7 +46,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main>
+    <main className="page-home">
       <WebPageJsonLd path="/" name="Camisetas e Uniformes Personalizados no Mato Grosso | GTX" />
       <HomeHero data={data} />
       <HomeSegmentos data={data} />
