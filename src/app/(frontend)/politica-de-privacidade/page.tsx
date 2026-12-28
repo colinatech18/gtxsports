@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 
 export const revalidate = 60;
 
@@ -39,6 +40,7 @@ export default async function PoliticaPage() {
 
   return (
     <main style={{ paddingTop: 112 }}>
+      <WebPageJsonLd path="/politica-de-privacidade/" name="Política de Privacidade - GTX Sports" />
       <section className="sec">
         <div className="wrap" style={{ maxWidth: 800 }}>
           <h1 style={{ fontFamily: "var(--ff-d)", fontSize: "clamp(28px,3vw,42px)", fontWeight: 700, color: "var(--black)", marginBottom: 32 }}>

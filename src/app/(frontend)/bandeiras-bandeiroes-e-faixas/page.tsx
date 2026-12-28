@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import BandeirasContent from "./BandeirasContent";
 
 export const revalidate = 60;
@@ -36,5 +37,10 @@ export default async function BandeirasFaixasPage() {
     data = (await payload.findGlobal({ slug: "bandeiras-page" })) as Record<string, unknown>;
   } catch { /* use defaults */ }
 
-  return <BandeirasContent data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/bandeiras-bandeiroes-e-faixas/" name="Bandeiras, Bandeirões e Faixas - GTX Sports" />
+      <BandeirasContent data={data} />
+    </>
+  );
 }

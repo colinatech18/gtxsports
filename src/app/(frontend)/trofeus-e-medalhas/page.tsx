@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import { TrofeusMedalhasPage } from "@/components/trofeus/TrofeusMedalhasPage";
 
 export const revalidate = 60;
@@ -36,5 +37,10 @@ export default async function TrofeusMedalhasRoute() {
     data = (await payload.findGlobal({ slug: "trofeus-medalhas-page" })) as Record<string, unknown>;
   } catch { /* use defaults */ }
 
-  return <TrofeusMedalhasPage data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/trofeus-e-medalhas/" name="Troféus e Medalhas - GTX Sports" />
+      <TrofeusMedalhasPage data={data} />
+    </>
+  );
 }

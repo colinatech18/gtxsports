@@ -87,6 +87,11 @@ const jsonLd = {
       name: "GTX Sports",
       inLanguage: "pt-BR",
       publisher: { "@id": "https://gtxsports.com.br/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://gtxsports.com.br/?s={search_term_string}",
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };

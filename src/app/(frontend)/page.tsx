@@ -14,6 +14,7 @@ import { HomePortfolio } from "@/components/home/HomePortfolio";
 import { HomeSimulador } from "@/components/home/HomeSimulador";
 import { HomeFinalCTA } from "@/components/home/HomeFinalCTA";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function HomePage() {
 
   return (
     <main>
+      <WebPageJsonLd path="/" name="Camisetas e Uniformes Personalizados no Mato Grosso | GTX" />
       <HomeHero data={data} />
       <HomeSegmentos data={data} />
       <HomeHIW data={data} />

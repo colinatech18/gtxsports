@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 
 export const metadata: Metadata = buildMetadata({
   fallbackTitle: "Segmentos - GTX Sports",
@@ -23,6 +24,7 @@ const SEGMENTS_LIST = [
 export default function SegmentosIndexPage() {
   return (
     <main className="seglist">
+      <WebPageJsonLd path="/segmentos/" name="Segmentos - GTX Sports" />
       <div className="wrap">
         <div className="seglist-head">
           <div className="sh-tag sh-tag-w">Segmentos</div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import { TrofeuV2Content } from "./TrofeuV2Content";
 
 export const revalidate = 60;
@@ -34,5 +35,10 @@ export default async function TrofeuPage() {
     data = (await payload.findGlobal({ slug: "trofeus-v2-page" })) as Record<string, unknown>;
   } catch { /* use defaults */ }
 
-  return <TrofeuV2Content data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/trofeu/" name="Troféus Personalizados para Eventos | GTX Sports" />
+      <TrofeuV2Content data={data} />
+    </>
+  );
 }

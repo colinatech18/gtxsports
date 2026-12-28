@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import MoedasContent from "./MoedasContent";
 
 export const revalidate = 60;
@@ -34,5 +35,10 @@ export default async function MoedasPage() {
     data = (await payload.findGlobal({ slug: "moedas-page" })) as Record<string, unknown>;
   } catch { /* use defaults */ }
 
-  return <MoedasContent data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/moedas-personalizadas/" name="Moedas Personalizadas: Militares e Corporativas" />
+      <MoedasContent data={data} />
+    </>
+  );
 }
