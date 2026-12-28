@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getPayload } from 'payload';
 import configPromise from '@/payload.config';
 import { buildMetadata } from '@/lib/seo';
+import { WebPageJsonLd } from '@/components/WebPageJsonLd';
 import { SEGMENTS } from './segmentosData';
 import SegmentoContent from './SegmentoContent';
 import { loadSegment } from './segmentLoader';
@@ -45,6 +46,12 @@ const SEGMENT_SEO: Record<string, { title: string; description?: string }> = {
   },
 };
 
+// Fonte única do título de fallback de cada segmento, para que o <title>
+// (buildMetadata) e o WebPage JSON-LD (name) nunca divirjam.
+function resolveSegmentTitle(slug: string): string {
+  return SEGMENT_SEO[slug]?.title ?? `${slug} — GTX Sports`;
+}
+
 export function generateStaticParams() {
   // futebol-americano é servido na rota própria /futebol-americano/ (espelha a produção),
   // então fica fora da rota dinâmica de segmentos.
@@ -59,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: 'Segmento — GTX Sports' };
 
   const segSeo = SEGMENT_SEO[slug];
-  const fallbackTitle = segSeo?.title ?? `${slug} — GTX Sports`;
+  const fallbackTitle = resolveSegmentTitle(slug);
   const fallbackDesc = segSeo?.description ?? data.heroDesc;
 
   try {
@@ -88,5 +95,10 @@ export default async function SegmentoPage({ params }: Props) {
   const data = await loadSegment(slug);
   if (!data) notFound();
 
-  return <SegmentoContent data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path={`/segmentos/${slug}/`} name={resolveSegmentTitle(slug)} />
+      <SegmentoContent data={data} />
+    </>
+  );
 }

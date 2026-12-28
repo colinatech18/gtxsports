@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import ComunicacaoVisualContent from "./ComunicacaoVisualContent";
 
 export const revalidate = 60;
@@ -32,5 +33,10 @@ export default async function ComunicacaoVisualPage() {
     data = (await payload.findGlobal({ slug: "comunicacao-visual-page" })) as Record<string, unknown>;
   } catch { /* use defaults */ }
 
-  return <ComunicacaoVisualContent data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/comunicacao-visual-tecido/" name="Comunicação Visual em Tecido — GTX Sports" />
+      <ComunicacaoVisualContent data={data} />
+    </>
+  );
 }

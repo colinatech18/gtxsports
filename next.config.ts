@@ -51,6 +51,16 @@ const nextConfig: NextConfig = {
         destination: "/sitemap.xml",
         permanent: true,
       },
+      {
+        source: "/wp-content/themes/gtx-sports-theme/assets/logo-white.svg",
+        destination: "/logo-white.svg",
+        statusCode: 301,
+      },
+      {
+        source: "/wp-content/themes/gtx-sports-theme/assets/:path*",
+        destination: "/img/assets/:path*",
+        statusCode: 301,
+      },
     ];
   },
   turbopack: {

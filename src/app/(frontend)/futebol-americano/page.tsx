@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@/lib/seo';
+import { WebPageJsonLd } from '@/components/WebPageJsonLd';
 import { loadSegment } from '../segmentos/[slug]/segmentLoader';
 import SegmentoContent from '../segmentos/[slug]/SegmentoContent';
 
@@ -19,5 +20,10 @@ export default async function FutebolAmericanoPage() {
   const data = await loadSegment('futebol-americano');
   if (!data) notFound();
 
-  return <SegmentoContent data={data} />;
+  return (
+    <>
+      <WebPageJsonLd path="/futebol-americano/" name="Futebol Americano - GTX Sports" />
+      <SegmentoContent data={data} />
+    </>
+  );
 }

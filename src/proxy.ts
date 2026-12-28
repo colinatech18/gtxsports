@@ -22,7 +22,20 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // conseguir registrar o 404.
   const headers = new Headers(request.headers);
   headers.set(PATHNAME_HEADER, request.nextUrl.pathname);
-  return NextResponse.next({ request: { headers } });
+  const response = NextResponse.next({ request: { headers } });
+  applyPreviewNoindex(request, response);
+  return response;
+}
+
+// Enquanto o site novo roda em *.vercel.app ao lado do WordPress em producao,
+// bloqueia a indexacao do dominio de preview para evitar conteudo duplicado no
+// Google. O dominio final (gtxsports.com.br) nao casa com .vercel.app e, por
+// isso, continua indexavel normalmente.
+function applyPreviewNoindex(request: NextRequest, response: NextResponse): void {
+  const host = request.headers.get("host") ?? "";
+  if (host.endsWith(".vercel.app")) {
+    response.headers.set("x-robots-tag", "noindex, nofollow");
+  }
 }
 
 function applyRedirectMatch(

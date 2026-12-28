@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
 import { buildMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import EmpresaContent from "./EmpresaContent";
 
 export const revalidate = 60;
@@ -36,5 +37,10 @@ export default async function EmpresaPage() {
     // DB may not be seeded yet — render with defaults
   }
 
-  return <EmpresaContent data={data as never} />;
+  return (
+    <>
+      <WebPageJsonLd path="/empresa/" name="Fabricante de Uniformes Esportivos desde 2011 | GTX Sports" />
+      <EmpresaContent data={data as never} />
+    </>
+  );
 }
