@@ -1,5 +1,4 @@
 import type { GlobalConfig } from "payload";
-import { seoFields } from "@/fields/seo";
 
 export const PoliticaPage: GlobalConfig = {
   slug: "politica-page",
@@ -7,7 +6,6 @@ export const PoliticaPage: GlobalConfig = {
   admin: { group: "Páginas" },
   fields: [
     { name: "titulo", label: "Título da página", type: "text", defaultValue: "Política de Privacidade" },
-    { name: "conteudo", label: "Conteúdo", type: "richText", required: true },
-    seoFields,
+    { name: "conteudo", label: "Conteúdo", type: "richText" },
   ],
 };

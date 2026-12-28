@@ -1,5 +1,4 @@
 import type { GlobalConfig } from "payload";
-import { seoFields } from "@/fields/seo";
 
 export const TrofeusV2Page: GlobalConfig = {
   slug: "trofeus-v2-page",
@@ -174,6 +173,5 @@ export const TrofeusV2Page: GlobalConfig = {
       ],
     },
 
-    seoFields,
   ],
 };

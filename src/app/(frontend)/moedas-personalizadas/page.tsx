@@ -1,30 +1,23 @@
 import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import { buildMetadata } from "@/lib/seo";
+import { getSeoMetadata } from "@/lib/seo";
 import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import MoedasContent from "./MoedasContent";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const path = "/moedas-personalizadas";
   try {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "moedas-page" });
-    return buildMetadata({
-      fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
-      fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
-      path: "/moedas-personalizadas",
-      ogType: "article",
-      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
-    });
+    return getSeoMetadata(
+      (data as Record<string, unknown>).meta as Parameters<typeof getSeoMetadata>[0],
+      { path },
+    );
   } catch {
-    return buildMetadata({
-      fallbackTitle: "Moedas Personalizadas: Militares e Corporativas",
-      fallbackDescription: "Conheça as moedas personalizadas da GTX, referência em todo Brasil. Criamos moedas militares de todas as forças armadas e também moedas de conquistas.",
-      path: "/moedas-personalizadas",
-      ogType: "article",
-    });
+    return getSeoMetadata(null, { path });
   }
 }
 

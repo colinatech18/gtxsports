@@ -1,5 +1,4 @@
 import type { GlobalConfig } from "payload";
-import { seoFields } from "@/fields/seo";
 
 export const EmpresaPage: GlobalConfig = {
   slug: "empresa-page",
@@ -87,6 +86,5 @@ export const EmpresaPage: GlobalConfig = {
         },
       ],
     },
-    seoFields,
   ],
 };
