@@ -46,12 +46,7 @@ export default async function PoliticaPage() {
           <h1 style={{ fontFamily: "var(--ff-d)", fontSize: "clamp(28px,3vw,42px)", fontWeight: 700, color: "var(--black)", marginBottom: 32 }}>
             {titulo}
           </h1>
-          {doc.conteudo ? (
-            <div style={{ fontSize: 15, color: "var(--gray)", lineHeight: 1.8 }}>
-              <p>O conteúdo desta página está disponível no painel administrativo do Payload CMS.</p>
-            </div>
-          ) : (
-            <div style={{ fontSize: 15, color: "var(--gray)", lineHeight: 1.8 }}>
+          <div style={{ fontSize: 15, color: "var(--gray)", lineHeight: 1.8 }}>
               <p>A sua privacidade é importante para nós. É política da GTX Sports respeitar a sua privacidade em relação a qualquer informação sua que possamos coletar no site <strong>gtxsports.com.br</strong>, e outros sites que possuímos e operamos.</p>
 
               <p>Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. Fazemo-lo por meios justos e legais, com o seu conhecimento e consentimento. Também informamos por que estamos coletando e como será usado.</p>
@@ -86,8 +81,7 @@ export default async function PoliticaPage() {
               <p>Esperamos que esteja esclarecido e, como mencionado anteriormente, se houver algo que você não tem certeza se precisa ou não, geralmente é mais seguro deixar os cookies ativados, caso interaja com um dos recursos que usamos em nosso site.</p>
 
               <p style={{ marginTop: 24, fontSize: 13, color: "var(--gray2, #999)" }}>Esta política é efetiva a partir de <strong>14 de abril de 2026, às 18:58</strong>.</p>
-            </div>
-          )}
+          </div>
         </div>
       </section>
     </main>
