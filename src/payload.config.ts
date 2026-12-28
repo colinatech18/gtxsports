@@ -15,7 +15,6 @@ import { Segmentos } from "./collections/Segmentos";
 import { Users } from "./collections/Users";
 
 import { BandeirasPage } from "./globals/BandeirasPage";
-import { ComunicacaoVisualPage } from "./globals/ComunicacaoVisualPage";
 import { EmpresaPage } from "./globals/EmpresaPage";
 import { HomePage } from "./globals/HomePage";
 import { MoedasPage } from "./globals/MoedasPage";
@@ -54,7 +53,6 @@ export default buildConfig({
     TrofeusMedalhasPage,
     MoedasPage,
     BandeirasPage,
-    ComunicacaoVisualPage,
     PoliticaPage,
   ],
   editor: lexicalEditor(),
