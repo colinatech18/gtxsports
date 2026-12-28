@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import { getSeoMetadata } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeSegmentos } from "@/components/home/HomeSegmentos";
 import { HomeHIW } from "@/components/home/HomeHIW";
@@ -18,16 +18,21 @@ import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const path = "/";
   try {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "home-page" });
-    return getSeoMetadata(
-      (data as Record<string, unknown>).meta as Parameters<typeof getSeoMetadata>[0],
-      { path },
-    );
+    return buildMetadata({
+      fallbackTitle: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+      fallbackDescription: "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
+      path: "/",
+      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
   } catch {
-    return getSeoMetadata(null, { path });
+    return buildMetadata({
+      fallbackTitle: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+      fallbackDescription: "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
+      path: "/",
+    });
   }
 }
 

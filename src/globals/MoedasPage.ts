@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { seoFields } from "@/fields/seo";
 
 export const MoedasPage: GlobalConfig = {
   slug: "moedas-page",
@@ -187,5 +188,6 @@ export const MoedasPage: GlobalConfig = {
         },
       ],
     },
+    seoFields,
   ],
 };

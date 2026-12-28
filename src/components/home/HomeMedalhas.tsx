@@ -21,7 +21,7 @@ const DEFAULT_LIST = [
 export function HomeMedalhas({ data }: Props) {
   const m = ((data as { medalhas?: MedData }).medalhas) ?? {} as MedData;
 
-  const imgSrc = m.imagem && typeof m.imagem === "object" ? (m.imagem as { url?: string }).url : m.imagem;
+  const imgSrc = typeof m.imagem === "object" ? (m.imagem as { url?: string }).url : m.imagem;
   const imagem = imgSrc ?? "/img/assets/freepik__chat-queria-pegar-as-medalhas-e-trazer-para-uma-pe__50621.webp";
   const pre = m.preTitulo ?? "Nova linha 2026";
   const titulo = m.titulo ?? "Medalhas e troféus personalizados para premiações memoráveis";
