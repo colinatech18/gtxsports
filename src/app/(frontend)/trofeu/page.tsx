@@ -1,30 +1,23 @@
 import type { Metadata } from "next";
 import { getPayload } from "payload";
 import configPromise from "@/payload.config";
-import { buildMetadata } from "@/lib/seo";
+import { getSeoMetadata } from "@/lib/seo";
 import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 import { TrofeuV2Content } from "./TrofeuV2Content";
 
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const path = "/trofeu";
   try {
     const payload = await getPayload({ config: configPromise });
     const data = await payload.findGlobal({ slug: "trofeus-v2-page" });
-    return buildMetadata({
-      fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
-      fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
-      path: "/trofeu",
-      ogType: "article",
-      seo: (data as Record<string, unknown>).seo as Parameters<typeof buildMetadata>[0]["seo"],
-    });
+    return getSeoMetadata(
+      (data as Record<string, unknown>).meta as Parameters<typeof getSeoMetadata>[0],
+      { path },
+    );
   } catch {
-    return buildMetadata({
-      fallbackTitle: "Troféus Personalizados para Eventos | GTX Sports",
-      fallbackDescription: "Troféus personalizados para campeonatos, empresas e eventos. Design exclusivo, corte a laser e impressão UV. Solicite seu orçamento na GTX Sports.",
-      path: "/trofeu",
-      ogType: "article",
-    });
+    return getSeoMetadata(null, { path });
   }
 }
 

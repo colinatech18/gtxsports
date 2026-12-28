@@ -24,6 +24,13 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { SeoScorePanel as SeoScorePanel_seo } from '@/fields/seoScore/SeoScorePanel'
+import { SeoScoreBadge as SeoScoreBadge_seo } from '@/fields/seoScore/SeoScoreBadge'
+import { OverviewComponent as OverviewComponent_seo } from '@payloadcms/plugin-seo/client'
+import { MetaTitleComponent as MetaTitleComponent_seo } from '@payloadcms/plugin-seo/client'
+import { MetaDescriptionComponent as MetaDescriptionComponent_seo } from '@payloadcms/plugin-seo/client'
+import { MetaImageComponent as MetaImageComponent_seo } from '@payloadcms/plugin-seo/client'
+import { PreviewComponent as PreviewComponent_seo } from '@payloadcms/plugin-seo/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -52,5 +59,12 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@/fields/seoScore/SeoScorePanel#SeoScorePanel": SeoScorePanel_seo,
+  "@/fields/seoScore/SeoScoreBadge#SeoScoreBadge": SeoScoreBadge_seo,
+  "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_seo,
+  "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_seo,
+  "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_seo,
+  "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_seo,
+  "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_seo
 }

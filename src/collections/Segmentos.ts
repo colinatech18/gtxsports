@@ -1,5 +1,4 @@
 import type { CollectionConfig } from "payload";
-import { seoFields } from "@/fields/seo";
 
 export const Segmentos: CollectionConfig = {
   slug: "segmentos",
@@ -480,6 +479,5 @@ export const Segmentos: CollectionConfig = {
       ],
     },
 
-    seoFields,
   ],
 };

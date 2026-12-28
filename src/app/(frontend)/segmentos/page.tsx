@@ -1,14 +1,25 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { getPayload } from "payload";
+import configPromise from "@/payload.config";
+import { getSeoMetadata } from "@/lib/seo";
 import { WebPageJsonLd } from "@/components/WebPageJsonLd";
 
-export const metadata: Metadata = buildMetadata({
-  fallbackTitle: "Segmentos - GTX Sports",
-  path: "/segmentos",
-  ogType: "article",
-  omitDescription: true,
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const path = "/segmentos";
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const data = await payload.findGlobal({ slug: "segmentos-page" });
+    return getSeoMetadata(
+      (data as Record<string, unknown>).meta as Parameters<typeof getSeoMetadata>[0],
+      { path },
+    );
+  } catch {
+    return getSeoMetadata(null, { path });
+  }
+}
 
 const SEGMENTS_LIST = [
   { name: "Camisetas", desc: "Camisetas para eventos, times e grupos.", image: "/img/assets/imagens/camisetas.webp", href: "/segmentos/camisetas/" },
