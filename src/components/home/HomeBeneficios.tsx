@@ -1,3 +1,5 @@
+import { MobileCardsSwiper } from "./MobileCardsSwiper";
+
 interface Props { data: Record<string, unknown> }
 
 type Ben = { titulo?: string; descricao?: string; imagem?: string | { url?: string }; cards?: Array<{ title: string; desc: string }> };
@@ -49,6 +51,15 @@ export function HomeBeneficios({ data }: Props) {
                 </div>
               ))}
             </div>
+            <MobileCardsSwiper className="ben-cards-mobile">
+              {cards.map((card, i) => (
+                <div className="ben-card" key={i}>
+                  <div className="ben-card-icon">{BEN_ICONS[i] ?? BEN_ICONS[0]}</div>
+                  <div className="ben-card-ttl">{card.title}</div>
+                  <div className="ben-card-sub">{card.desc}</div>
+                </div>
+              ))}
+            </MobileCardsSwiper>
           </div>
         </div>
       </div>
