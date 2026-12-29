@@ -7,9 +7,13 @@ type MedData = {
   titulo?: string;
   subtitulo?: string;
   texto?: string;
-  lista?: string[];
+  lista?: Array<string | { item?: string }>;
   imagem?: string | { url?: string };
 };
+
+function listText(v: string | { item?: string }): string {
+  return typeof v === "object" && v !== null ? (v.item ?? "") : v;
+}
 
 const DEFAULT_LIST = [
   "Design exclusivo em cada peça",
@@ -41,7 +45,7 @@ export function HomeMedalhas({ data }: Props) {
               <p className="medals-sub">{sub}</p>
               <p className="medals-body">{texto}</p>
               <ul className="medals-list">
-                {lista.map((item, i) => <li key={i}>{item}</li>)}
+                {lista.map((item, i) => <li key={i}>{listText(item)}</li>)}
               </ul>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginTop: 8 }}>
                 <a href="https://gtxtrofeusemedalhas.com.br/" className="btn-blue" target="_blank" rel="noopener noreferrer">Saiba mais</a>

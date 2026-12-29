@@ -70,6 +70,21 @@ export const HomePage: GlobalConfig = {
           type: "text",
           defaultValue: "Uniformes e camisetas para qualquer momento",
         },
+        {
+          name: "itens",
+          label: "Cards do carrossel",
+          type: "array",
+          admin: {
+            description:
+              "Cada card do carrossel de segmentos. Se a lista ficar vazia, o site mostra os 8 cards padrão.",
+          },
+          fields: [
+            { name: "imagem", label: "Imagem", type: "upload", relationTo: "media", required: true },
+            { name: "nome", label: "Nome", type: "text", required: true },
+            { name: "descricao", label: "Descrição", type: "text" },
+            { name: "link", label: "Link", type: "text", required: true },
+          ],
+        },
       ],
     },
     // ── COMO FUNCIONA ────────────────────────────
@@ -274,6 +289,20 @@ export const HomePage: GlobalConfig = {
           type: "text",
           defaultValue: "https://simuladorgtxsports.com/",
         },
+        {
+          name: "features",
+          label: "Destaques (cards)",
+          type: "array",
+          maxRows: 4,
+          admin: {
+            description:
+              "Os 4 destaques ao lado do simulador. O ícone é fixo por posição. Se a lista ficar vazia, o site mostra os 4 padrão.",
+          },
+          fields: [
+            { name: "titulo", label: "Título", type: "text", required: true },
+            { name: "subtitulo", label: "Subtítulo", type: "text" },
+          ],
+        },
       ],
     },
     // ── CTA FINAL ────────────────────────────────
@@ -321,8 +350,12 @@ export const HomePage: GlobalConfig = {
             { name: "pergunta", label: "Pergunta", type: "text", required: true },
             {
               name: "resposta",
-              label: "Resposta",
-              type: "richText",
+              label: "Resposta (aceita HTML)",
+              type: "textarea",
+              admin: {
+                description:
+                  "Pode usar tags HTML como <strong>, <em>, <br> etc.",
+              },
             },
           ],
         },

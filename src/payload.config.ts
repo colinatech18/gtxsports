@@ -56,6 +56,18 @@ export default buildConfig({
     PoliticaPage,
   ],
   editor: lexicalEditor(),
+  // Seed de SEO (grupo meta.*) com os valores da produção. Roda só quando
+  // SEED_SEO=1 (idempotente, fill-if-empty); em produção a env não é definida.
+  onInit: async (payload) => {
+    if (process.env.SEED_SEO === "1") {
+      const { seedSeo } = await import("./seed/seo");
+      await seedSeo(payload);
+    }
+    if (process.env.SEED_HOME === "1") {
+      const { seedHome } = await import("./seed/home");
+      await seedHome(payload);
+    }
+  },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
