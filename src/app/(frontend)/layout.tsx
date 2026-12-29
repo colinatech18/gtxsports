@@ -30,14 +30,27 @@ const barlowCondensed = localFont({
   ],
 });
 
-// Metadados globais do site. Título, descrição, Open Graph e Twitter de cada
-// página vêm do CMS (plugin-seo) via getSeoMetadata — aqui ficam só os valores
-// que valem para o site inteiro. O title.default é a rede de segurança usada
-// apenas se alguma rota não definir o próprio título.
 export const metadata: Metadata = {
-  title: { default: "GTX Sports", template: "%s" },
+  title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+  description:
+    "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
   icons: { icon: "/favicon.png", shortcut: "/favicon.png", apple: "/favicon.png" },
   metadataBase: new URL("https://gtxsports.com.br"),
+  openGraph: {
+    title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+    description:
+      "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
+    url: "https://gtxsports.com.br",
+    siteName: "GTX Sports",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Camisetas e Uniformes Personalizados no Mato Grosso | GTX",
+    description:
+      "Empresa de camisetas e uniformes personalizados no Mato Grosso, em Cuiabá. Somos a Nº1 em tecido com proteção UV 50+ e impressão digital, orçamento rápido no WhatsApp.",
+  },
   verification: {
     google: "3YwVlag9PS-SSebEMKgnesCWXtfwzvZzsOjRF9AbpgY",
   },

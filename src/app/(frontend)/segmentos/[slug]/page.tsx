@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getPayload } from 'payload';
 import configPromise from '@/payload.config';
-import { getSeoMetadata } from '@/lib/seo';
+import { buildMetadata } from '@/lib/seo';
 import { WebPageJsonLd } from '@/components/WebPageJsonLd';
 import { SEGMENTS } from './segmentosData';
 import SegmentoContent from './SegmentoContent';
@@ -46,8 +46,8 @@ const SEGMENT_SEO: Record<string, { title: string; description?: string }> = {
   },
 };
 
-// Fonte única do nome exibido no WebPage JSON-LD (casa com a produção e com o
-// título semeado no CMS). As meta tags (<title>, description, OG) vêm do CMS.
+// Fonte única do título de fallback de cada segmento, para que o <title>
+// (buildMetadata) e o WebPage JSON-LD (name) nunca divirjam.
 function resolveSegmentTitle(slug: string): string {
   return SEGMENT_SEO[slug]?.title ?? `${slug} — GTX Sports`;
 }
@@ -62,16 +62,31 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (!SEGMENTS[slug]) return {};
+  const data = SEGMENTS[slug];
+  if (!data) return { title: 'Segmento — GTX Sports' };
 
-  const path = `/segmentos/${slug}`;
+  const segSeo = SEGMENT_SEO[slug];
+  const fallbackTitle = resolveSegmentTitle(slug);
+  const fallbackDesc = segSeo?.description ?? data.heroDesc;
+
   try {
     const payload = await getPayload({ config: configPromise });
     const docs = await payload.find({ collection: 'segmentos', where: { slug: { equals: slug } }, limit: 1 });
     const doc = docs.docs[0] as Record<string, unknown> | undefined;
-    return getSeoMetadata(doc?.meta as Parameters<typeof getSeoMetadata>[0], { path });
+    return buildMetadata({
+      fallbackTitle,
+      fallbackDescription: fallbackDesc,
+      path: `/segmentos/${slug}`,
+      ogType: 'article',
+      seo: doc?.seo as Parameters<typeof buildMetadata>[0]["seo"],
+    });
   } catch {
-    return getSeoMetadata(null, { path });
+    return buildMetadata({
+      fallbackTitle,
+      fallbackDescription: fallbackDesc,
+      path: `/segmentos/${slug}`,
+      ogType: 'article',
+    });
   }
 }
 
