@@ -82,6 +82,10 @@ export default buildConfig({
       const { seedSeo } = await import("./seed/seo");
       await seedSeo(payload);
     }
+    if (process.env.SEED_HOME === "1") {
+      const { seedHome } = await import("./seed/home");
+      await seedHome(payload);
+    }
   },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

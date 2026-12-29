@@ -13,10 +13,19 @@ const DEFAULT_SEGMENTS = [
   { image: "/img/assets/bandeiras/banner-01.jpeg", name: "Bandeiras e Faixas", desc: "Bandeiras, bandeirões e faixas personalizadas para marcas e eventos.", link: "/bandeiras-bandeiroes-e-faixas" },
 ];
 
-export function HomeSegmentos({ data }: Props) {
-  const titulo = ((data as { segmentos?: { titulo?: string } }).segmentos?.titulo) ?? "Uniformes e camisetas para qualquer momento";
+type SegItem = { nome?: string; descricao?: string; link?: string; imagem?: { url?: string } | number | null };
 
-  const segments = DEFAULT_SEGMENTS;
+export function HomeSegmentos({ data }: Props) {
+  const seg = (data as { segmentos?: { titulo?: string; itens?: SegItem[] } }).segmentos ?? {};
+  const titulo = seg.titulo ?? "Uniformes e camisetas para qualquer momento";
+
+  const cmsSegments = (seg.itens ?? []).flatMap((it) => {
+    const image = typeof it.imagem === "object" && it.imagem ? it.imagem.url : undefined;
+    return image && it.nome && it.link
+      ? [{ image, name: it.nome, desc: it.descricao ?? "", link: it.link }]
+      : [];
+  });
+  const segments = cmsSegments.length ? cmsSegments : DEFAULT_SEGMENTS;
 
   return (
     <section className="sec seg-sec" id="segmentos">
